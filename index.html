@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Tech Ashkira Tools — free, private PDF and image tools that run entirely in your browser. Merge PDF, split PDF, convert JPG/PNG to PDF, check PDF info, and compress images. Plus daily Java & Spring Boot backend tips.">
-<meta name="keywords" content="merge PDF, split PDF, JPG to PDF, PNG to PDF, PDF tools, compress image, Spring Boot tips, Java backend, Tech Ashkira">
+<meta name="description" content="Tech Ashkira Tools — 51 free, private tools in your browser: Merge PDF, Split PDF, JPG to PDF, PDF to JPG, QR generator, password generator, JSON formatter, CGPA, EMI, SIP, GST calculators, resume builder, Java interview questions and Tech Ashkira Stocks. No uploads, no sign-up.">
+<meta name="keywords" content="merge PDF online, split PDF, JPG to PDF, PDF to JPG, QR code generator, password generator, JSON formatter, CGPA calculator, EMI calculator, SIP calculator, GST calculator, resume builder, Java interview questions, Nifty Sensex Bank Nifty, IPO tracker, Tech Ashkira Tools">
 <meta name="author" content="Rukash D G — Tech Ashkira">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Tech Ashkira Tools — Free Private PDF & Image Tools">
@@ -14,11 +14,14 @@
 <meta name="twitter:title" content="Tech Ashkira Tools">
 <meta name="twitter:description" content="Free PDF & image tools that never upload your files.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236d28d9'/%3E%3Ctext x='32' y='42' font-size='30' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
-<title>Tech Ashkira Tools — Free Private PDF & Image Tools + Java Backend Tips</title>
+<title>Tech Ashkira Tools — 51 Free Online Tools: PDF, QR, Calculators, Java & Stocks</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Tech Ashkira Tools","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"description":"Free private PDF and image tools that run entirely in the browser, plus Java backend tips."}
 </script>
@@ -174,6 +177,74 @@ footer a{color:#fff;text-decoration:none;font-weight:600;display:inline-flex;min
 footer nav{display:flex;gap:18px;flex-wrap:wrap}
 footer small{display:block;margin-top:20px;color:#8b93c4}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* --- 51-tool network additions --- */
+.tool-search{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.tool-search input[type="search"]{flex:1 1 260px;padding:14px 18px;border:2px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);min-height:52px;font-size:1rem}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chip{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 16px;min-height:44px;font-weight:800;font-size:.9rem}
+.chip[aria-pressed="true"]{background:var(--violet);border-color:var(--violet);color:#fff}
+.tool-count{color:var(--muted);font-weight:700;margin:0 0 14px}
+.tool-grid{grid-template-columns:repeat(auto-fill,minmax(168px,1fr))}
+.tool-card{min-height:118px;padding:15px}
+.tool-card .cat{display:inline-block;margin-top:8px;font-size:.68rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--violet);background:var(--surface2);padding:3px 8px;border-radius:999px}
+@media(prefers-color-scheme:dark){.tool-card .cat{color:#c4b5fd}}
+.tool-card[hidden]{display:none}
+textarea.ta{width:100%;padding:13px 15px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);font:inherit;min-height:120px;resize:vertical}
+textarea.mono,input.mono{font-family:"JetBrains Mono",monospace;font-size:.9rem}
+.field input[type="number"],.field input[type="date"],.field input[type="datetime-local"],.field input[type="email"],.field input[type="tel"],.field input[type="color"]{padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);min-height:48px;min-width:0}
+.field input[type="color"]{padding:4px;width:72px}
+.field{flex:1 1 150px}
+.field.wide{flex:1 1 100%}
+.checks{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:14px;font-weight:700}
+.checks label{display:inline-flex;gap:7px;align-items:center;min-height:44px;cursor:pointer}
+.checks input{width:20px;height:20px;accent-color:var(--violet)}
+.out{background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:16px;word-break:break-word}
+.out:empty{display:none}
+.out pre{background:transparent;color:var(--ink);padding:0}
+.big-num{font-size:1.9rem;font-weight:800;line-height:1.15}
+.result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:16px}
+canvas.preview{max-width:100%;border-radius:14px;border:1px solid var(--line);background:#fff}
+.preview-wrap{margin-top:16px;text-align:center}
+.preview-wrap img{max-width:100%;border-radius:14px}
+table.ta-table{width:100%;border-collapse:collapse;margin-top:14px;font-size:.92rem}
+table.ta-table th,table.ta-table td{border:1px solid var(--line);padding:9px 11px;text-align:left;word-break:break-word}
+table.ta-table th{background:var(--surface2)}
+.table-wrap{overflow-x:auto}
+@media(max-width:560px){.table-wrap{overflow-x:visible}table.ta-table th,table.ta-table td{padding:7px 8px;font-size:.85rem}}
+.todo-list{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}
+.todo-list li{display:flex;gap:10px;align-items:center;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:8px 12px;min-height:52px}
+.todo-list .done-text{text-decoration:line-through;color:var(--muted)}
+.timer-display{font-family:"JetBrains Mono",monospace;font-size:clamp(2.6rem,10vw,4.2rem);font-weight:600;text-align:center;margin:18px 0 6px}
+.timer-label{text-align:center;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+.md-preview{background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:16px;overflow-wrap:anywhere}
+.md-preview:empty{display:none}
+.md-preview code{background:var(--surface);padding:2px 6px;border-radius:6px}
+.swatch-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.swatch{width:52px;height:52px;border-radius:12px;border:1px solid var(--line);cursor:pointer;padding:0}
+.gradient-box{height:170px;border-radius:18px;margin-top:16px;border:1px solid var(--line)}
+.shadow-stage{background:var(--surface2);border:1px solid var(--line);border-radius:18px;padding:44px 20px;margin-top:16px;display:grid;place-items:center}
+.shadow-box{width:150px;height:100px;background:var(--surface);border-radius:16px;display:grid;place-items:center;font-weight:800}
+.stock-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:16px}
+.stock-card{background:linear-gradient(150deg,#0b2e2a,#123f36);color:#e6fff6;border-radius:18px;padding:18px}
+.stock-card h4{margin:0 0 4px;font-size:1rem}
+.stock-card .idx-val{font-size:1.25rem;font-weight:800}
+.stock-card small{color:#9fd8c6}
+.disclaimer{background:#fff7ed;border:1px solid #fed7aa;color:#7c2d12;border-radius:16px;padding:14px 16px;margin-top:16px;font-weight:600}
+@media(prefers-color-scheme:dark){.disclaimer{background:#3a2410;border-color:#7c4a1e;color:#fed7aa}}
+.qa-list{display:grid;gap:10px;margin-top:16px}
+.thumb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:16px}
+.thumb-grid figure{margin:0;background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center}
+.thumb-grid img{max-width:100%;border-radius:10px}
+.thumb-grid figcaption{font-weight:700;font-size:.88rem;margin:8px 0;color:var(--muted)}
+.page-thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:16px}
+.page-thumbs figure{margin:0;text-align:center;background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:10px}
+.page-thumbs img{max-width:100%;border-radius:8px}
+.page-thumbs figcaption{font-weight:700;font-size:.85rem;margin:8px 0;color:var(--muted)}
+.resume-preview{background:#fff;color:#1a1a2e;border:1px solid var(--line);border-radius:16px;padding:26px;margin-top:16px}
+.resume-preview h3{margin:0;font-size:1.5rem}
+.resume-preview h4{margin:16px 0 4px;color:#6d28d9;text-transform:uppercase;font-size:.8rem;letter-spacing:.07em}
+.resume-preview p{margin:4px 0;white-space:pre-wrap}
+.session-note{color:var(--muted);font-size:.88rem;margin-top:12px}
 </style>
 </head>
 <body>
@@ -186,6 +257,7 @@ footer small{display:block;margin-top:20px;color:#8b93c4}
     </a>
     <nav class="nav-links" aria-label="Main">
       <a href="#tools">Tools</a>
+      <a href="#tools" data-goto="stocks">Stocks</a>
       <a href="#tips">Java Tips</a>
       <a href="#faq">FAQ</a>
       <a href="#privacy">Privacy</a>
@@ -198,14 +270,14 @@ footer small{display:block;margin-top:20px;color:#8b93c4}
   <div class="wrap hero-in">
     <div>
       <span class="pill">🔒 100% private — files never leave your device</span>
-      <h1>Free PDF &amp; image tools, <span class="grad">right in your browser.</span></h1>
-      <p class="lead">Merge, split and convert PDFs, shrink photos — no uploads, no sign-up, no waiting. Built by Tech Ashkira, with a daily Java backend tip to grow your career too.</p>
+      <h1>51 free tools, <span class="grad">right in your browser.</span></h1>
+      <p class="lead">PDF &amp; image tools, QR codes, calculators, resume builder, Java interview prep and Tech Ashkira Stocks — for college students, IT people and everyone. No uploads, no sign-up, no waiting.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="#tools">Start using tools ↓</a>
         <a class="btn btn-ghost" href="#tips">Today's Java tip</a>
       </div>
       <div class="trust">
-        <span>No file uploads</span><span>No sign-up</span><span>Works on mobile</span><span>Free forever</span>
+        <span>51 tools + bonus</span><span>No file uploads</span><span>No sign-up</span><span>Mobile &amp; laptop</span>
       </div>
     </div>
     <div class="hero-card" aria-label="Popular tools">
@@ -214,6 +286,7 @@ footer small{display:block;margin-top:20px;color:#8b93c4}
       <a class="mini-tool" href="#tools" data-goto="split"><span class="ic" style="background:#0d9488">✂️</span><span><b>Split PDF</b><small>Pick pages like 1–3, 5</small></span><span class="go">→</span></a>
       <a class="mini-tool" href="#tools" data-goto="imgpdf"><span class="ic" style="background:#f43f5e">🖼️</span><span><b>Image to PDF</b><small>JPG / PNG photos → PDF</small></span><span class="go">→</span></a>
       <a class="mini-tool" href="#tools" data-goto="compress"><span class="ic" style="background:#f59e0b">🗜️</span><span><b>Compress Image</b><small>Smaller photos, same look</small></span><span class="go">→</span></a>
+      <a class="mini-tool" href="#tools" data-goto="stocks"><span class="ic" style="background:#0d9488">📊</span><span><b>Tech Ashkira Stocks</b><small>Nifty, Sensex, IPO &amp; watchlist</small></span><span class="go">→</span></a>
     </div>
   </div>
 </div>
@@ -224,19 +297,26 @@ footer small{display:block;margin-top:20px;color:#8b93c4}
   <section id="tools" aria-labelledby="tools-h">
     <div class="sec-head">
       <span class="kicker">Free tools</span>
-      <h2 id="tools-h">Pick a tool, drop your file, done.</h2>
-      <p>Everything runs on your phone or computer using your browser. Your documents are never sent to any server — close the tab and they're gone.</p>
+      <h2 id="tools-h">All 51 tools. Search, tap, done.</h2>
+      <p>For college students, IT people and common people — PDF tools, developer tools, calculators, productivity and stocks. Everything runs in your browser; your files are never sent to any server.</p>
     </div>
 
-    <div class="tool-grid" role="tablist" aria-label="Choose a tool">
-      <button class="tool-card" role="tab" data-tool="merge" aria-selected="true"><span class="ic ic-v">🧩</span><b>Merge PDF</b><small>Combine 2 or more PDFs into one file, in your order.</small></button>
-      <button class="tool-card" role="tab" data-tool="split" aria-selected="false"><span class="ic ic-t">✂️</span><b>Split PDF</b><small>Extract pages by range — e.g. 1-3, 5, 8-10.</small></button>
-      <button class="tool-card" role="tab" data-tool="imgpdf" aria-selected="false"><span class="ic ic-c">🖼️</span><b>Image to PDF</b><small>Turn JPG, PNG or WebP photos into a PDF.</small></button>
-      <button class="tool-card" role="tab" data-tool="info" aria-selected="false"><span class="ic ic-b">🔍</span><b>PDF Info</b><small>Page count, size, title and page dimensions.</small></button>
-      <button class="tool-card" role="tab" data-tool="compress" aria-selected="false"><span class="ic ic-a">🗜️</span><b>Compress Image</b><small>Resize &amp; shrink a photo for forms and uploads.</small></button>
+    <div class="tool-search">
+      <input type="search" id="tool-search" placeholder="🔍 Search 51 tools… try “merge”, “cgpa”, “qr”, “emi”, “stocks”" aria-label="Search tools">
     </div>
+    <div class="chips" role="group" aria-label="Filter tools by category">
+      <button type="button" class="chip" data-filter="all" aria-pressed="true">All tools</button>
+      <button type="button" class="chip" data-filter="pdf" aria-pressed="false">📄 PDF &amp; Image</button>
+      <button type="button" class="chip" data-filter="college" aria-pressed="false">🎓 College</button>
+      <button type="button" class="chip" data-filter="it" aria-pressed="false">💻 IT</button>
+      <button type="button" class="chip" data-filter="common" aria-pressed="false">🙂 Common</button>
+      <button type="button" class="chip" data-filter="stocks" aria-pressed="false">📊 Stocks</button>
+    </div>
+    <p class="tool-count" id="tool-count"></p>
+    <div class="tool-grid" id="tool-grid" role="tablist" aria-label="Choose a tool"></div>
+    <p class="tool-count" id="tool-empty" hidden>No tool matches that search — try “pdf”, “calculator” or clear the filter.</p>
 
-    <div class="workspace">
+    <div class="workspace" id="workspace">
 
       <!-- MERGE -->
       <div class="panel active" id="panel-merge" role="tabpanel">
@@ -356,6 +436,7 @@ footer small{display:block;margin-top:20px;color:#8b93c4}
         <div class="status" id="compress-status" role="status" aria-live="polite"></div>
       </div>
 
+      <div id="extra-panels"></div>
     </div>
 
     <div class="privacy-note">
@@ -441,6 +522,9 @@ public class UserController {
       <details><summary>How do I merge PDFs on my phone?</summary><p>Tap “Merge PDF”, choose your files, arrange the order with the ↑ ↓ buttons, then tap “Merge &amp; download PDF”. It works in any modern mobile browser — no app needed.</p></details>
       <details><summary>How does Split PDF page range work?</summary><p>Type the pages you want separated by commas. Ranges use a dash: <b>1-3, 5, 8-10</b> extracts pages 1, 2, 3, 5, 8, 9 and 10 into a new PDF, in that order.</p></details>
       <details><summary>Why is there no PDF-to-Word tool?</summary><p>Accurate PDF-to-Word conversion needs heavy server software and usually means uploading your document — the opposite of this site's privacy promise. The tools here are the ones that can be done safely and well on your own device.</p></details>
+      <details><summary>Are the stock prices live?</summary><p>No — and we will never show fake prices. Tech Ashkira Stocks currently has no live market feed connected, so you record the official NSE/BSE closing values yourself to build history, a watchlist, an IPO tracker and a daily market diary. It is for education only, not investment advice. A delayed live feed is planned as a future upgrade.</p></details>
+      <details><summary>How accurate are the currency, OCR and speech tools?</summary><p>Currency conversion uses offline indicative rates that you can edit with today's rate — it does not fetch live exchange rates. OCR runs on your device (first use downloads the engine and language data) and works best on clear, straight text. Speech-to-text uses your browser's speech service, works best in Chrome, and may need internet.</p></details>
+      <details><summary>Do my to-do list, notes and stock history get saved?</summary><p>They live only in this browser tab session — nothing is uploaded or stored on a server. Use the download buttons (CSV / .txt) to keep your stock history, diary, notes and tasks permanently.</p></details>
       <details><summary>What is the Java Backend Tips section?</summary><p>A daily micro-lesson on Java, Spring Boot, microservices, Kafka, Kubernetes and payments — written in simple words, with code you can copy. Follow along on the Tech Ashkira YouTube channel and GitHub.</p></details>
     </div>
   </section>
@@ -458,6 +542,8 @@ public class UserController {
           <li><b>Files:</b> processed only in your browser; never uploaded, stored or shared.</li>
           <li><b>Accounts:</b> none. No sign-up, no passwords, no tracking profiles.</li>
           <li><b>Cookies:</b> this page sets none of its own.</li>
+          <li><b>Session tools:</b> to-do, notes, watchlist and stock history stay in this tab only; download them to keep a copy.</li>
+          <li><b>Speech:</b> speech-to-text uses your browser's speech service and may need internet; text-to-speech uses your device voice.</li>
           <li><b>Future ads:</b> if ads are added later (e.g. Google AdSense), this policy will be updated first and will explain any cookies they use.</li>
           <li><b>External links:</b> YouTube, GitHub and the portfolio site have their own privacy policies.</li>
         </ul>
@@ -481,7 +567,7 @@ public class UserController {
     <div class="cols">
       <div>
         <a class="logo" href="#top" style="color:#fff"><span class="logo-mark" aria-hidden="true">A</span><span>Tech Ashkira<small style="color:#8b93c4">Tools &amp; Backend Tips</small></span></a>
-        <p style="max-width:22rem;margin:10px 0 0">Free, private PDF &amp; image tools that run in your browser — plus a daily Java backend tip.</p>
+        <p style="max-width:22rem;margin:10px 0 0">51 free, private tools that run in your browser — PDF, QR, calculators, Java prep and stocks, plus a daily Java backend tip.</p>
       </div>
       <nav aria-label="Footer">
         <a href="#tools">Tools</a>
@@ -821,6 +907,2052 @@ $("#copy-code").addEventListener("click",function(){
   }
 });
 })();
+</script>
+<script>
+/* Tech Ashkira Tools — pure logic core (no DOM, unit-testable) */
+(function (root) {
+  "use strict";
+  function num(v) { var n = parseFloat(v); return isFinite(n) ? n : NaN; }
+  function round2(n) { return Math.round(n * 100) / 100; }
+  function inr(n) {
+    if (!isFinite(n)) return "—";
+    return "₹" + n.toLocaleString("en-IN", { maximumFractionDigits: 2 });
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function textStats(text) {
+    text = String(text || "");
+    var words = text.trim() ? text.trim().split(/\s+/).length : 0;
+    var sentences = (text.match(/[.!?]+(\s|$)/g) || []).length;
+    var paragraphs = text.trim() ? text.trim().split(/\n\s*\n/).length : 0;
+    return {
+      words: words,
+      chars: text.length,
+      charsNoSpaces: text.replace(/\s/g, "").length,
+      sentences: sentences,
+      paragraphs: paragraphs,
+      lines: text ? text.split("\n").length : 0,
+      readingMinutes: words ? Math.max(1, Math.round(words / 200)) : 0
+    };
+  }
+
+  function caseConvert(text, mode) {
+    text = String(text || "");
+    var words = text.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+    switch (mode) {
+      case "upper": return text.toUpperCase();
+      case "lower": return text.toLowerCase();
+      case "title": return text.toLowerCase().replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+      case "sentence": return text.toLowerCase().replace(/(^\s*\w|[.!?]\s*\w)/g, function (c) { return c.toUpperCase(); });
+      case "camel": return words.map(function (w, i) { return i ? w.charAt(0).toUpperCase() + w.slice(1) : w; }).join("");
+      case "pascal": return words.map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join("");
+      case "snake": return words.join("_");
+      case "kebab": return words.join("-");
+      case "constant": return words.join("_").toUpperCase();
+      default: return text;
+    }
+  }
+
+  function dedupeLines(text, opts) {
+    opts = opts || {};
+    var seen = {}, out = [], removed = 0;
+    String(text || "").split("\n").forEach(function (line) {
+      var key = opts.trim ? line.trim() : line;
+      if (opts.ignoreCase) key = key.toLowerCase();
+      if (opts.dropEmpty && !line.trim()) { removed++; return; }
+      if (seen[key]) { removed++; return; }
+      seen[key] = 1; out.push(opts.trim ? line.trim() : line);
+    });
+    return { text: out.join("\n"), kept: out.length, removed: removed };
+  }
+
+  function formatJSON(text, indent) {
+    var obj = JSON.parse(text);
+    return JSON.stringify(obj, null, indent == null ? 2 : indent);
+  }
+  function validateJSON(text) {
+    try {
+      var obj = JSON.parse(text);
+      var type = Array.isArray(obj) ? "array (" + obj.length + " items)" : obj === null ? "null" : typeof obj;
+      var keys = obj && typeof obj === "object" && !Array.isArray(obj) ? Object.keys(obj).length : null;
+      return { valid: true, type: type, keys: keys, value: obj };
+    } catch (e) {
+      return { valid: false, error: e.message };
+    }
+  }
+
+  function formatXML(xml) {
+    var s = String(xml || "").replace(/>\s+</g, "><").trim();
+    if (!s) throw new Error("Paste some XML first.");
+    var out = [], depth = 0;
+    s.split(/(?=<)/).forEach(function (part) {
+      if (!part) return;
+      if (/^<\//.test(part)) depth = Math.max(0, depth - 1);
+      out.push(new Array(depth + 1).join("  ") + part.trim());
+      if (/^<[^!?/][^>]*[^/]>$/.test(part.trim()) && !/<\//.test(part)) depth++;
+    });
+    return out.join("\n");
+  }
+
+  function formatSQL(sql) {
+    var s = String(sql || "").replace(/\s+/g, " ").trim();
+    if (!s) throw new Error("Paste some SQL first.");
+    var keywords = ["SELECT", "FROM", "WHERE", "GROUP BY", "ORDER BY", "HAVING", "LIMIT", "OFFSET",
+      "INSERT INTO", "VALUES", "UPDATE", "SET", "DELETE FROM", "JOIN", "LEFT JOIN", "RIGHT JOIN",
+      "INNER JOIN", "OUTER JOIN", "ON", "AND", "OR", "UNION", "CREATE TABLE", "ALTER TABLE", "DROP TABLE"];
+    keywords.forEach(function (k) {
+      s = s.replace(new RegExp("\\b" + k.replace(/ /g, "\\s+") + "\\b", "gi"), k);
+    });
+    ["FROM", "WHERE", "GROUP BY", "ORDER BY", "HAVING", "LIMIT", "VALUES", "SET",
+     "LEFT JOIN", "RIGHT JOIN", "INNER JOIN", "OUTER JOIN", "JOIN", "UNION"].forEach(function (k) {
+      s = s.replace(new RegExp("\\s+" + k + "\\b", "g"), "\n" + k);
+    });
+    s = s.replace(/\s+AND\b/g, "\n  AND").replace(/\s+OR\b/g, "\n  OR");
+    s = s.replace(/,\s*/g, ",\n  ");
+    return s;
+  }
+
+  function b64Encode(text) {
+    var bytes = new TextEncoder().encode(String(text));
+    var bin = ""; bytes.forEach(function (b) { bin += String.fromCharCode(b); });
+    return btoa(bin);
+  }
+  function b64Decode(text) {
+    var bin = atob(String(text).trim().replace(/\s+/g, ""));
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+
+  function jwtDecode(token) {
+    var parts = String(token || "").trim().split(".");
+    if (parts.length !== 3) throw new Error("A JWT has 3 parts separated by dots.");
+    function decode(part) {
+      var b64 = part.replace(/-/g, "+").replace(/_/g, "/");
+      while (b64.length % 4) b64 += "=";
+      return JSON.parse(b64Decode(b64));
+    }
+    return { header: decode(parts[0]), payload: decode(parts[1]), signaturePresent: !!parts[2] };
+  }
+
+  function uuid() {
+    if (root.crypto && crypto.randomUUID) return crypto.randomUUID();
+    var b = new Uint8Array(16); crypto.getRandomValues(b);
+    b[6] = (b[6] & 0x0f) | 0x40; b[8] = (b[8] & 0x3f) | 0x80;
+    var h = Array.prototype.map.call(b, function (x) { return ("0" + x.toString(16)).slice(-2); }).join("");
+    return h.slice(0, 8) + "-" + h.slice(8, 12) + "-" + h.slice(12, 16) + "-" + h.slice(16, 20) + "-" + h.slice(20);
+  }
+
+  function generatePassword(length, opts) {
+    opts = opts || {};
+    var sets = [];
+    if (opts.lower !== false) sets.push("abcdefghijkmnpqrstuvwxyz");
+    if (opts.upper !== false) sets.push("ABCDEFGHJKLMNPQRSTUVWXYZ");
+    if (opts.digits !== false) sets.push("23456789");
+    if (opts.symbols) sets.push("!@#$%^&*()-_=+[]{}<>?");
+    if (!sets.length) throw new Error("Pick at least one character type.");
+    length = Math.max(4, Math.min(128, length || 16));
+    var all = sets.join(""), chars = [];
+    function pick(set) {
+      var a = new Uint32Array(1); crypto.getRandomValues(a);
+      return set[a[0] % set.length];
+    }
+    sets.forEach(function (s) { if (chars.length < length) chars.push(pick(s)); });
+    while (chars.length < length) chars.push(pick(all));
+    for (var i = chars.length - 1; i > 0; i--) {
+      var a = new Uint32Array(1); crypto.getRandomValues(a);
+      var j = a[0] % (i + 1), t = chars[i]; chars[i] = chars[j]; chars[j] = t;
+    }
+    return chars.join("");
+  }
+  function passwordStrength(pw) {
+    var score = 0;
+    if (pw.length >= 8) score++;
+    if (pw.length >= 12) score++;
+    if (pw.length >= 16) score++;
+    if (/[a-z]/.test(pw) && /[A-Z]/.test(pw)) score++;
+    if (/\d/.test(pw)) score++;
+    if (/[^A-Za-z0-9]/.test(pw)) score++;
+    return ["Very weak", "Weak", "Okay", "Good", "Strong", "Very strong", "Excellent"][Math.min(score, 6)];
+  }
+
+  function cgpa(rows) {
+    var credits = 0, points = 0;
+    rows.forEach(function (r) {
+      var c = num(r.credits), g = num(r.grade);
+      if (isFinite(c) && isFinite(g) && c > 0) { credits += c; points += c * g; }
+    });
+    if (!credits) throw new Error("Add at least one subject with credits and grade points.");
+    return { cgpa: round2(points / credits), totalCredits: credits, percentageApprox: round2((points / credits) * 9.5) };
+  }
+
+  function percentage(part, whole) {
+    part = num(part); whole = num(whole);
+    if (!isFinite(part) || !isFinite(whole) || whole === 0) throw new Error("Enter both numbers (whole cannot be 0).");
+    return round2(part / whole * 100);
+  }
+  function percentChange(oldV, newV) {
+    oldV = num(oldV); newV = num(newV);
+    if (!isFinite(oldV) || !isFinite(newV) || oldV === 0) throw new Error("Enter both values (starting value cannot be 0).");
+    return round2((newV - oldV) / Math.abs(oldV) * 100);
+  }
+
+  function attendance(attended, total, target) {
+    attended = num(attended); total = num(total); target = num(target) || 75;
+    if (!isFinite(attended) || !isFinite(total) || total <= 0 || attended < 0 || attended > total)
+      throw new Error("Attended must be between 0 and total classes.");
+    var pct = attended / total * 100, t = target / 100, result = { percent: round2(pct), target: target };
+    if (pct >= target) {
+      result.canBunk = Math.floor((attended - t * total) / t);
+      result.needed = 0;
+    } else {
+      result.needed = Math.ceil((t * total - attended) / (1 - t));
+      result.canBunk = 0;
+    }
+    return result;
+  }
+
+  function ageFrom(dobStr, today) {
+    var dob = new Date(dobStr + "T00:00:00");
+    if (isNaN(dob)) throw new Error("Pick your date of birth.");
+    var now = today ? new Date(today) : new Date();
+    if (dob > now) throw new Error("Date of birth is in the future.");
+    var years = now.getFullYear() - dob.getFullYear();
+    var months = now.getMonth() - dob.getMonth();
+    var days = now.getDate() - dob.getDate();
+    if (days < 0) { months--; days += new Date(now.getFullYear(), now.getMonth(), 0).getDate(); }
+    if (months < 0) { years--; months += 12; }
+    var next = new Date(now.getFullYear(), dob.getMonth(), dob.getDate());
+    if (next <= now) next = new Date(now.getFullYear() + 1, dob.getMonth(), dob.getDate());
+    return {
+      years: years, months: months, days: days,
+      totalDays: Math.floor((now - dob) / 86400000),
+      nextBirthdayInDays: Math.ceil((next - now) / 86400000)
+    };
+  }
+
+  function emi(principal, annualRate, years) {
+    principal = num(principal); annualRate = num(annualRate); years = num(years);
+    if (!(principal > 0) || !(annualRate >= 0) || !(years > 0)) throw new Error("Enter loan amount, interest rate and years.");
+    var n = Math.round(years * 12), r = annualRate / 1200;
+    var monthly = r === 0 ? principal / n : principal * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1);
+    return { monthly: round2(monthly), totalPayable: round2(monthly * n), totalInterest: round2(monthly * n - principal), months: n };
+  }
+
+  function sip(monthly, annualReturn, years) {
+    monthly = num(monthly); annualReturn = num(annualReturn); years = num(years);
+    if (!(monthly > 0) || !(annualReturn >= 0) || !(years > 0)) throw new Error("Enter monthly amount, expected return and years.");
+    var n = Math.round(years * 12), i = annualReturn / 1200;
+    var fv = i === 0 ? monthly * n : monthly * ((Math.pow(1 + i, n) - 1) / i) * (1 + i);
+    return { futureValue: round2(fv), invested: round2(monthly * n), gains: round2(fv - monthly * n), months: n };
+  }
+
+  function gst(amount, rate, mode) {
+    amount = num(amount); rate = num(rate);
+    if (!(amount >= 0) || !(rate >= 0)) throw new Error("Enter amount and GST rate.");
+    var base, tax, total;
+    if (mode === "remove") { base = amount / (1 + rate / 100); tax = amount - base; total = amount; }
+    else { base = amount; tax = amount * rate / 100; total = amount + tax; }
+    return { base: round2(base), tax: round2(tax), cgst: round2(tax / 2), sgst: round2(tax / 2), total: round2(total) };
+  }
+
+  function discount(price, percent) {
+    price = num(price); percent = num(percent);
+    if (!(price >= 0) || !(percent >= 0 && percent <= 100)) throw new Error("Enter price and discount between 0–100%.");
+    var saved = price * percent / 100;
+    return { finalPrice: round2(price - saved), saved: round2(saved) };
+  }
+
+  var UNITS = {
+    length: { m: 1, km: 1000, cm: 0.01, mm: 0.001, mi: 1609.344, yd: 0.9144, ft: 0.3048, in: 0.0254 },
+    weight: { kg: 1, g: 0.001, mg: 0.000001, t: 1000, lb: 0.453592, oz: 0.0283495 },
+    volume: { l: 1, ml: 0.001, gal: 3.78541, cup: 0.236588 },
+    speed: { "km/h": 1, "m/s": 3.6, mph: 1.609344, knot: 1.852 },
+    area: { "m²": 1, "km²": 1000000, acre: 4046.86, hectare: 10000, "ft²": 0.092903 },
+    data: { MB: 1, KB: 0.001, GB: 1000, TB: 1000000, byte: 0.000001 }
+  };
+  function unitConvert(value, category, from, to) {
+    value = num(value);
+    if (!isFinite(value)) throw new Error("Enter a value to convert.");
+    if (category === "temperature") {
+      var c = from === "°C" ? value : from === "°F" ? (value - 32) * 5 / 9 : value - 273.15;
+      var out = to === "°C" ? c : to === "°F" ? c * 9 / 5 + 32 : c + 273.15;
+      return round2(out * 100) / 100;
+    }
+    var table = UNITS[category];
+    if (!table || !(from in table) || !(to in table)) throw new Error("Unknown unit.");
+    return value * table[from] / table[to];
+  }
+
+  function markdownToHtml(md) {
+    var lines = String(md || "").split("\n"), html = [], inList = false, inCode = false, code = [];
+    function inline(s) {
+      return esc(s)
+        .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+        .replace(/\*([^*]+)\*/g, "<em>$1</em>")
+        .replace(/`([^`]+)`/g, "<code>$1</code>")
+        .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+    }
+    lines.forEach(function (line) {
+      if (/^```/.test(line)) {
+        if (inCode) { html.push("<pre>" + esc(code.join("\n")) + "</pre>"); code = []; inCode = false; }
+        else inCode = true;
+        return;
+      }
+      if (inCode) { code.push(line); return; }
+      var h = line.match(/^(#{1,4})\s+(.*)/);
+      var li = line.match(/^\s*[-*]\s+(.*)/);
+      if (li) {
+        if (!inList) { html.push("<ul>"); inList = true; }
+        html.push("<li>" + inline(li[1]) + "</li>"); return;
+      }
+      if (inList) { html.push("</ul>"); inList = false; }
+      if (h) html.push("<h" + (h[1].length + 2) + ">" + inline(h[2]) + "</h" + (h[1].length + 2) + ">");
+      else if (/^\s*---\s*$/.test(line)) html.push("<hr>");
+      else if (line.trim()) html.push("<p>" + inline(line) + "</p>");
+    });
+    if (inCode) html.push("<pre>" + esc(code.join("\n")) + "</pre>");
+    if (inList) html.push("</ul>");
+    return html.join("\n");
+  }
+
+  function youtubeId(input) {
+    var s = String(input || "").trim();
+    var m = s.match(/(?:youtube\.com\/(?:watch\?[^#]*v=|shorts\/|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+    if (m) return m[1];
+    if (/^[A-Za-z0-9_-]{11}$/.test(s)) return s;
+    return null;
+  }
+
+  function hexToRgb(hex) {
+    var m = String(hex).replace("#", "").match(/^([0-9a-f]{6})$/i);
+    if (!m) throw new Error("Enter a 6-digit hex colour like #6d28d9.");
+    var n = parseInt(m[1], 16);
+    return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+  }
+  function rgbToHsl(r, g, b) {
+    r /= 255; g /= 255; b /= 255;
+    var max = Math.max(r, g, b), min = Math.min(r, g, b), h = 0, s = 0, l = (max + min) / 2;
+    if (max !== min) {
+      var d = max - min;
+      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+      if (max === r) h = (g - b) / d + (g < b ? 6 : 0);
+      else if (max === g) h = (b - r) / d + 2;
+      else h = (r - g) / d + 4;
+      h *= 60;
+    }
+    return { h: Math.round(h), s: Math.round(s * 100), l: Math.round(l * 100) };
+  }
+
+  root.TACore = {
+    num: num, round2: round2, inr: inr, esc: esc, textStats: textStats,
+    caseConvert: caseConvert, dedupeLines: dedupeLines,
+    formatJSON: formatJSON, validateJSON: validateJSON,
+    formatXML: formatXML, formatSQL: formatSQL,
+    b64Encode: b64Encode, b64Decode: b64Decode, jwtDecode: jwtDecode,
+    uuid: uuid, generatePassword: generatePassword, passwordStrength: passwordStrength,
+    cgpa: cgpa, percentage: percentage, percentChange: percentChange,
+    attendance: attendance, ageFrom: ageFrom, emi: emi, sip: sip,
+    gst: gst, discount: discount, UNITS: UNITS, unitConvert: unitConvert,
+    markdownToHtml: markdownToHtml, youtubeId: youtubeId,
+    hexToRgb: hexToRgb, rgbToHsl: rgbToHsl
+  };
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+<script>
+/* Tech Ashkira Tools — 51-tool network (all client-side) */
+(function () {
+"use strict";
+var C = window.TACore;
+var $ = function (s) { return document.querySelector(s); };
+var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+function v(id) { var el = document.getElementById(id); return el ? el.value : ""; }
+function on(id, ev, fn) { var el = document.getElementById(id); if (el) el.addEventListener(ev, fn); }
+function setHTML(id, html) { var el = document.getElementById(id); if (el) el.innerHTML = html; }
+function status(tool, type, msg) {
+  var el = document.getElementById("st-" + tool);
+  if (el) { el.className = "status show " + type; el.textContent = msg; }
+}
+function clearStatus(tool) {
+  var el = document.getElementById("st-" + tool);
+  if (el) { el.className = "status"; el.textContent = ""; }
+}
+function out(tool, html) { setHTML("out-" + tool, html); }
+function err(tool, e) { status(tool, "err", e && e.message ? e.message : String(e)); }
+function download(blob, name) {
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a"); a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+}
+function downloadText(text, name, type) { download(new Blob([text], { type: type || "text/plain" }), name); }
+function copyText(text, btn) {
+  function done() { if (btn) { var t = btn.textContent; btn.textContent = "✅ Copied!"; setTimeout(function () { btn.textContent = t; }, 1800); } }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+  else fallback();
+  function fallback() {
+    var ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta);
+    ta.select(); try { document.execCommand("copy"); done(); } catch (e) {}
+    ta.remove();
+  }
+}
+function fmtBytes(n) {
+  if (n < 1024) return n + " B";
+  if (n < 1048576) return (n / 1024).toFixed(1) + " KB";
+  return (n / 1048576).toFixed(2) + " MB";
+}
+function cells(pairs) {
+  return '<div class="result-grid">' + pairs.map(function (p) {
+    return '<div class="info-cell"><small>' + C.esc(p[0]) + '</small><b>' + C.esc(p[1]) + '</b></div>';
+  }).join("") + "</div>";
+}
+/* template helpers */
+function F(label, inner, wide) {
+  var m = inner.match(/id="([^"]+)"/);
+  return '<div class="field' + (wide ? " wide" : "") + '"><label' + (m ? ' for="' + m[1] + '"' : "") + ">" + label + "</label>" + inner + "</div>";
+}
+function inp(id, type, ph, val, extra) {
+  return '<input id="' + id + '" type="' + (type || "text") + '" placeholder="' + (ph || "") + '"' +
+    (val != null ? ' value="' + val + '"' : "") + (extra || "") + ">";
+}
+function area(id, ph, rows, mono) {
+  return '<textarea class="ta' + (mono ? " mono" : "") + '" id="' + id + '" placeholder="' + (ph || "") + '" rows="' + (rows || 6) + '"></textarea>';
+}
+function sel(id, options, selected) {
+  return '<select id="' + id + '">' + options.map(function (o) {
+    var val = Array.isArray(o) ? o[0] : o, label = Array.isArray(o) ? o[1] : o;
+    return '<option value="' + C.esc(val) + '"' + (val === selected ? " selected" : "") + ">" + C.esc(label) + "</option>";
+  }).join("") + "</select>";
+}
+function btn(id, label, primary) {
+  return '<button type="button" class="btn ' + (primary ? "btn-primary" : "btn-ghost") + '" id="' + id + '">' + label + "</button>";
+}
+function row() { return '<div class="controls">' + Array.prototype.join.call(arguments, "") + "</div>"; }
+function dropZone(tool, icon, title, small, accept, multiple) {
+  return '<div class="drop" data-drop2="' + tool + '"><div class="big" aria-hidden="true">' + icon + "</div><p>" + title +
+    "</p><small>" + small + '</small><label class="btn btn-primary">Choose file' + (multiple ? "s" : "") +
+    '<input type="file" id="' + tool + '-input" accept="' + accept + '"' + (multiple ? " multiple" : "") + " hidden></label></div>";
+}
+function wireDrop2(tool, onFiles) {
+  var zone = document.querySelector('[data-drop2="' + tool + '"]');
+  if (!zone) return;
+  ["dragenter", "dragover"].forEach(function (ev) { zone.addEventListener(ev, function (e) { e.preventDefault(); zone.classList.add("drag"); }); });
+  ["dragleave", "drop"].forEach(function (ev) { zone.addEventListener(ev, function (e) { e.preventDefault(); zone.classList.remove("drag"); }); });
+  zone.addEventListener("drop", function (e) { onFiles(Array.prototype.slice.call(e.dataTransfer.files)); });
+  on(tool + "-input", "change", function (e) { onFiles(Array.prototype.slice.call(e.target.files)); e.target.value = ""; });
+}
+function loadImage(file) {
+  return new Promise(function (resolve, reject) {
+    var url = URL.createObjectURL(file), img = new Image();
+    img.onload = function () { resolve({ img: img, url: url }); };
+    img.onerror = function () { URL.revokeObjectURL(url); reject(new Error("Could not read that image.")); };
+    img.src = url;
+  });
+}
+
+/* ---------- Registry: 51 approved tools + PDF Info bonus ---------- */
+var TOOLS = [
+  ["merge", "🧩", "Merge PDF", "Combine 2+ PDFs into one file, in your order.", "pdf common college", "PDF & Image"],
+  ["split", "✂️", "Split PDF", "Extract pages by range — e.g. 1-3, 5.", "pdf common college", "PDF & Image"],
+  ["imgpdf", "🖼️", "JPG to PDF", "Turn JPG, PNG or WebP photos into a PDF.", "pdf common college", "PDF & Image"],
+  ["pdfjpg", "📄", "PDF to JPG", "Convert every PDF page into a JPG image.", "pdf common college", "PDF & Image"],
+  ["compress", "🗜️", "Compress Image", "Shrink a photo for forms and uploads.", "pdf common college", "PDF & Image"],
+  ["resize", "📐", "Resize Image", "Change image width & height in pixels.", "pdf common", "PDF & Image"],
+  ["passport", "🪪", "Passport Photo Maker", "35×45mm photo + printable sheet of copies.", "pdf common college", "PDF & Image"],
+  ["info", "🔍", "PDF Info", "Bonus: page count, size and PDF details.", "pdf it", "PDF & Image"],
+  ["qrgen", "🔳", "QR Code Generator", "Make a QR code for a link, text or Wi-Fi.", "common it college", "Common"],
+  ["qrscan", "📷", "QR Code Scanner", "Scan a QR from camera or an image.", "common college", "Common"],
+  ["password", "🔐", "Password Generator", "Strong random passwords, made on-device.", "it common", "IT"],
+  ["wordcount", "📝", "Word Counter", "Words, sentences, reading time — live.", "college common", "College"],
+  ["charcount", "🔤", "Character Counter", "Characters with/without spaces, limit check.", "college it common", "College"],
+  ["case", "Aa", "Case Converter", "UPPER, lower, Title, camelCase, snake_case…", "it college", "IT"],
+  ["dedupe", "🧹", "Remove Duplicate Lines", "Clean lists — keep first of each line.", "it college", "IT"],
+  ["jsonfmt", "{}", "JSON Formatter", "Format and minify JSON neatly.", "it", "IT"],
+  ["jsonval", "✔️", "JSON Validator", "Check JSON and find the error.", "it", "IT"],
+  ["xmlfmt", "</>", "XML Formatter", "Indent messy XML neatly.", "it", "IT"],
+  ["sqlfmt", "🗄️", "SQL Formatter", "Format SQL queries with keywords.", "it", "IT"],
+  ["regex", ".*", "Regex Tester", "Test patterns and see every match.", "it", "IT"],
+  ["base64", "🔡", "Base64 Encode / Decode", "Convert text to and from Base64.", "it", "IT"],
+  ["urlenc", "🔗", "URL Encode / Decode", "Percent-encode links safely.", "it", "IT"],
+  ["jwt", "🎫", "JWT Decoder", "Read JWT header & payload, check expiry.", "it", "IT"],
+  ["uuid", "🆔", "UUID Generator", "Generate UUID v4 values in bulk.", "it", "IT"],
+  ["hash", "#️⃣", "Hash Generator", "SHA-256 / SHA-1 / SHA-512 of any text.", "it", "IT"],
+  ["color", "🎨", "Color Picker", "HEX, RGB, HSL and matching shades.", "it common", "IT"],
+  ["gradient", "🌈", "Gradient Generator", "CSS linear gradients with live preview.", "it", "IT"],
+  ["shadow", "🌫️", "CSS Box Shadow", "Design shadows, copy the CSS.", "it", "IT"],
+  ["markdown", "⬇️", "Markdown Editor", "Write Markdown, preview it live.", "it college", "IT"],
+  ["resume", "📄", "Resume Builder", "Fill details, download a clean resume.", "college common", "College"],
+  ["cover", "✉️", "Cover Letter Generator", "A ready cover letter in seconds.", "college common", "College"],
+  ["cgpa", "🎓", "CGPA Calculator", "Credit-weighted CGPA + % estimate.", "college", "College"],
+  ["percentage", "%", "Percentage Calculator", "Marks %, increase & decrease.", "college common", "College"],
+  ["attendance", "🏫", "Attendance Calculator", "Can you bunk? Classes needed for 75%.", "college", "College"],
+  ["age", "🎂", "Age Calculator", "Exact age and next birthday countdown.", "common college", "Common"],
+  ["emi", "🏦", "EMI Calculator", "Loan EMI, total interest, total payable.", "common", "Common"],
+  ["sip", "📈", "SIP Calculator", "Monthly investment growth estimate.", "common stocks", "Common"],
+  ["gst", "🧾", "GST Calculator", "Add or remove GST, CGST/SGST split.", "common", "Common"],
+  ["discount", "🏷️", "Discount Calculator", "Final price and money saved.", "common college", "Common"],
+  ["unit", "📏", "Unit Converter", "Length, weight, temperature, data & more.", "common college it", "Common"],
+  ["currency", "💱", "Currency Converter", "INR, USD, EUR… with editable rate.", "common", "Common"],
+  ["timezone", "🌍", "Time Zone Converter", "Convert meeting times across zones.", "common it", "Common"],
+  ["pomodoro", "🍅", "Pomodoro Timer", "25-min focus sessions with breaks.", "college common it", "College"],
+  ["stopwatch", "⏱️", "Stopwatch & Timer", "Stopwatch with laps + countdown timer.", "common college", "Common"],
+  ["todo", "✅", "To-Do List", "Simple task list for this session.", "common college it", "Common"],
+  ["notes", "🗒️", "Notes Maker", "Quick notes — copy or download as .txt.", "college common", "College"],
+  ["ocr", "🔎", "Image to Text (OCR)", "Extract text from a photo, on-device.", "college common it", "College"],
+  ["tts", "🔊", "Text to Speech", "Listen to any text read aloud.", "common college", "Common"],
+  ["stt", "🎙️", "Speech to Text", "Dictate with your microphone.", "common college", "Common"],
+  ["thumbnail", "▶️", "YouTube Thumbnail", "Get thumbnail images for any video link.", "common it", "Common"],
+  ["javaqa", "☕", "Java Interview Questions", "Core Java & Spring Boot Q&A, searchable.", "it college", "IT"],
+  ["stocks", "📊", "Tech Ashkira Stocks", "Nifty, Sensex, Bank Nifty, IPO & watchlist.", "stocks common", "Stocks"]
+];
+var ICON_CLASS = ["ic-v", "ic-t", "ic-c", "ic-a", "ic-b"];
+
+/* ---------- Panels ---------- */
+var PANELS = {};
+function defPanel(id, title, sub, html, bind) { PANELS[id] = { title: title, sub: sub, html: html, bind: bind }; }
+
+/* Generic text transform panel */
+function textPanel(id, title, sub, placeholder, buttons, bindExtra) {
+  defPanel(id, title, sub,
+    F("Your text", area(id + "-in", placeholder, 7, true), true) +
+    row(buttons.map(function (b) { return btn(id + "-" + b[0], b[1], b[2]); }).join("") +
+      btn(id + "-copy", "📋 Copy result") + btn(id + "-download", "⬇ Download .txt")) +
+    F("Result", area(id + "-out", "Result appears here…", 7, true), true) +
+    '<div class="out" id="out-' + id + '"></div>',
+    function () {
+      on(id + "-copy", "click", function () { copyText(v(id + "-out"), this); });
+      on(id + "-download", "click", function () { downloadText(v(id + "-out"), "tech-ashkira-" + id + ".txt"); });
+      if (bindExtra) bindExtra();
+    });
+}
+function transform(id, fn) {
+  return function () {
+    try {
+      var r = fn(v(id + "-in"));
+      if (typeof r === "string") { document.getElementById(id + "-out").value = r; clearStatus(id); }
+      else { document.getElementById(id + "-out").value = r.text; if (r.note) status(id, "ok", r.note); }
+    } catch (e) { err(id, e); }
+  };
+}
+
+/* Word / character counters */
+defPanel("wordcount", "📝 Word Counter", "Type or paste — counts update live. Great for assignments and essays.",
+  F("Your text", area("wordcount-in", "Paste your essay, assignment or article here…", 8), true) +
+  '<div id="out-wordcount"></div>',
+  function () {
+    function update() {
+      var s = C.textStats(v("wordcount-in"));
+      out("wordcount", cells([["Words", s.words], ["Characters", s.chars], ["Sentences", s.sentences],
+        ["Paragraphs", s.paragraphs], ["Reading time", s.readingMinutes + " min"]]));
+    }
+    on("wordcount-in", "input", update); update();
+  });
+defPanel("charcount", "🔤 Character Counter", "Check length limits for posts, SMS, meta descriptions and forms.",
+  F("Your text", area("charcount-in", "Type or paste text…", 6), true) +
+  row(F("Character limit (optional)", inp("charcount-limit", "number", "e.g. 280", 280))) +
+  '<div id="out-charcount"></div>',
+  function () {
+    function update() {
+      var s = C.textStats(v("charcount-in"));
+      var limit = parseInt(v("charcount-limit"), 10);
+      var pairs = [["Characters", s.chars], ["Without spaces", s.charsNoSpaces], ["Words", s.words], ["Lines", s.lines]];
+      if (limit > 0) pairs.push(["Limit", s.chars + " / " + limit + (s.chars > limit ? " — over by " + (s.chars - limit) : " — within limit ✓")]);
+      out("charcount", cells(pairs));
+    }
+    on("charcount-in", "input", update); on("charcount-limit", "input", update); update();
+  });
+
+/* Case converter */
+defPanel("case", "Aa Case Converter", "Convert text between cases used in writing and code.",
+  F("Your text", area("case-in", "e.g. hello tech ashkira world", 4), true) +
+  row(F("Convert to", sel("case-mode", [["upper", "UPPERCASE"], ["lower", "lowercase"], ["title", "Title Case"],
+    ["sentence", "Sentence case"], ["camel", "camelCase"], ["pascal", "PascalCase"],
+    ["snake", "snake_case"], ["kebab", "kebab-case"], ["constant", "CONSTANT_CASE"]], "title")) +
+    btn("case-go", "Convert", true) + btn("case-copy", "📋 Copy result")) +
+  F("Result", area("case-out", "Result…", 4), true),
+  function () {
+    function go() { document.getElementById("case-out").value = C.caseConvert(v("case-in"), v("case-mode")); }
+    on("case-go", "click", go); on("case-in", "input", go); on("case-mode", "change", go);
+    on("case-copy", "click", function () { copyText(v("case-out"), this); });
+  });
+
+/* Duplicate lines */
+defPanel("dedupe", "🧹 Remove Duplicate Lines", "Paste a list — duplicates are removed, first occurrence stays.",
+  F("Your list (one item per line)", area("dedupe-in", "apple\nbanana\napple\nmango\nbanana", 8, true), true) +
+  '<div class="checks"><label><input type="checkbox" id="dedupe-trim" checked> Trim spaces</label>' +
+  '<label><input type="checkbox" id="dedupe-case"> Ignore case</label>' +
+  '<label><input type="checkbox" id="dedupe-empty" checked> Remove empty lines</label></div>' +
+  row(btn("dedupe-go", "Remove duplicates", true) + btn("dedupe-copy", "📋 Copy result") + btn("dedupe-download", "⬇ Download .txt")) +
+  F("Clean list", area("dedupe-out", "Result…", 8, true), true) + '<div class="out" id="out-dedupe"></div>',
+  function () {
+    on("dedupe-go", "click", function () {
+      var r = C.dedupeLines(v("dedupe-in"), {
+        trim: document.getElementById("dedupe-trim").checked,
+        ignoreCase: document.getElementById("dedupe-case").checked,
+        dropEmpty: document.getElementById("dedupe-empty").checked
+      });
+      document.getElementById("dedupe-out").value = r.text;
+      status("dedupe", "ok", "✅ Kept " + r.kept + " lines, removed " + r.removed + " duplicate/empty lines.");
+    });
+    on("dedupe-copy", "click", function () { copyText(v("dedupe-out"), this); });
+    on("dedupe-download", "click", function () { downloadText(v("dedupe-out"), "tech-ashkira-clean-list.txt"); });
+  });
+
+/* JSON / XML / SQL / Base64 / URL */
+textPanel("jsonfmt", "🧾 JSON Formatter", "Pretty-print JSON with indentation, or minify it to one line.",
+  '{"name":"Tech Ashkira","tools":51,"free":true}',
+  [["format", "Format JSON", true], ["minify", "Minify"]],
+  function () {
+    on("jsonfmt-format", "click", transform("jsonfmt", function (t) {
+      return { text: C.formatJSON(t, 2), note: "✅ Valid JSON, formatted." };
+    }));
+    on("jsonfmt-minify", "click", transform("jsonfmt", function (t) {
+      return { text: C.formatJSON(t, 0), note: "✅ Minified to " + C.formatJSON(t, 0).length + " characters." };
+    }));
+  });
+textPanel("jsonval", "✔️ JSON Validator", "Paste JSON to check if it is valid — errors are explained.",
+  '{"name": "Ashkira", "count": 51}',
+  [["check", "Validate JSON", true]],
+  function () {
+    on("jsonval-check", "click", function () {
+      var r = C.validateJSON(v("jsonval-in"));
+      if (r.valid) {
+        document.getElementById("jsonval-out").value = C.formatJSON(v("jsonval-in"), 2);
+        status("jsonval", "ok", "✅ Valid JSON — type: " + r.type + (r.keys != null ? ", " + r.keys + " keys" : "") + ".");
+      } else {
+        document.getElementById("jsonval-out").value = "";
+        status("jsonval", "err", "❌ Invalid JSON: " + r.error);
+      }
+    });
+  });
+textPanel("xmlfmt", "</> XML Formatter", "Indent messy XML so tags are easy to read.",
+  "<note><to>Rukash</to><from>Tech Ashkira</from><body>Keep building</body></note>",
+  [["format", "Format XML", true]],
+  function () { on("xmlfmt-format", "click", transform("xmlfmt", function (t) { return C.formatXML(t); })); });
+textPanel("sqlfmt", "🗄️ SQL Formatter", "Uppercase keywords and break clauses onto new lines. (Formatting only — your query is not run.)",
+  "select id, name from users where city='Trichy' and age>18 order by name",
+  [["format", "Format SQL", true]],
+  function () { on("sqlfmt-format", "click", transform("sqlfmt", function (t) { return C.formatSQL(t); })); });
+textPanel("base64", "🔡 Base64 Encode / Decode", "Convert text to Base64 and back. Tamil, emoji and ₹ are supported.",
+  "Hello Tech Ashkira ₹",
+  [["encode", "Encode →", true], ["decode", "← Decode"]],
+  function () {
+    on("base64-encode", "click", transform("base64", function (t) { return C.b64Encode(t); }));
+    on("base64-decode", "click", transform("base64", function (t) {
+      try { return C.b64Decode(t); } catch (e) { throw new Error("That is not valid Base64 text."); }
+    }));
+  });
+textPanel("urlenc", "🔗 URL Encode / Decode", "Percent-encode text for links, or decode an encoded URL.",
+  "https://example.com/search?q=java spring boot&lang=ta",
+  [["encode", "Encode URL", true], ["decode", "Decode URL"]],
+  function () {
+    on("urlenc-encode", "click", transform("urlenc", function (t) { return encodeURIComponent(t); }));
+    on("urlenc-decode", "click", transform("urlenc", function (t) {
+      try { return decodeURIComponent(t.replace(/\+/g, " ")); }
+      catch (e) { throw new Error("That URL encoding looks broken."); }
+    }));
+  });
+
+/* Regex tester */
+defPanel("regex", ".* Regex Tester", "Test a regular expression against sample text and see every match.",
+  row(F("Pattern", inp("regex-pattern", "text", "\\b\\d{10}\\b", "", ' class="mono"')),
+      F("Flags", inp("regex-flags", "text", "gi", "gi", ' class="mono"'))) +
+  F("Test text", area("regex-text", "Call me on 9876543210 or 9123456780 tomorrow", 5, true), true) +
+  row(btn("regex-go", "Test regex", true)) +
+  '<div class="out" id="out-regex"></div>',
+  function () {
+    document.getElementById("regex-pattern").value = "\\b\\d{10}\\b";
+    document.getElementById("regex-text").value = "Call me on 9876543210 or 9123456780 tomorrow";
+    on("regex-go", "click", function () {
+      try {
+        var flags = v("regex-flags").replace(/[^gimsuy]/g, "");
+        if (flags.indexOf("g") === -1) flags += "g";
+        var re = new RegExp(v("regex-pattern"), flags);
+        var text = v("regex-text"), matches = [], m, guard = 0;
+        while ((m = re.exec(text)) !== null && guard++ < 500) {
+          matches.push(m[0]);
+          if (m.index === re.lastIndex) re.lastIndex++;
+        }
+        out("regex", matches.length
+          ? "<b>" + matches.length + " match" + (matches.length === 1 ? "" : "es") + ":</b><br>" +
+            matches.map(function (x) { return "<code>" + C.esc(x) + "</code>"; }).join(" · ")
+          : "No matches found. Check the pattern or the test text.");
+        clearStatus("regex");
+      } catch (e) { err("regex", new Error("Invalid regex: " + e.message)); }
+    });
+  });
+
+/* JWT decoder */
+defPanel("jwt", "🎫 JWT Decoder", "Decode a JWT header and payload locally. Signature is NOT verified — never trust a token just because it decodes.",
+  F("JWT token", area("jwt-in", "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.…", 4, true), true) +
+  row(btn("jwt-go", "Decode token", true)) +
+  '<div class="out" id="out-jwt"></div>',
+  function () {
+    on("jwt-go", "click", function () {
+      try {
+        var r = C.jwtDecode(v("jwt-in"));
+        var exp = r.payload.exp ? new Date(r.payload.exp * 1000) : null;
+        var expNote = exp ? (exp > new Date()
+          ? "⏳ Expires " + exp.toLocaleString() + " (still valid)"
+          : "⛔ Expired " + exp.toLocaleString()) : "No expiry (exp) claim.";
+        out("jwt", "<b>Header</b><pre>" + C.esc(JSON.stringify(r.header, null, 2)) + "</pre>" +
+          "<b>Payload</b><pre>" + C.esc(JSON.stringify(r.payload, null, 2)) + "</pre><p><b>" + C.esc(expNote) + "</b></p>");
+        clearStatus("jwt");
+      } catch (e) { err("jwt", e); }
+    });
+  });
+
+/* UUID + Hash + Password */
+defPanel("uuid", "🆔 UUID Generator", "Cryptographically random UUID v4 values, generated on your device.",
+  row(F("How many?", inp("uuid-count", "number", "5", 5, ' min="1" max="100"')),
+      btn("uuid-go", "Generate UUIDs", true), btn("uuid-copy", "📋 Copy all")) +
+  F("UUIDs", area("uuid-out", "Your UUIDs appear here…", 6, true), true),
+  function () {
+    function go() {
+      var n = Math.max(1, Math.min(100, parseInt(v("uuid-count"), 10) || 5)), list = [];
+      for (var i = 0; i < n; i++) list.push(C.uuid());
+      document.getElementById("uuid-out").value = list.join("\n");
+    }
+    on("uuid-go", "click", go); go();
+    on("uuid-copy", "click", function () { copyText(v("uuid-out"), this); });
+  });
+defPanel("hash", "#️⃣ Hash Generator", "SHA hashes of any text, computed in your browser. (Hashing is one-way — it cannot be reversed.)",
+  F("Text to hash", area("hash-in", "Type or paste text…", 4), true) +
+  row(F("Algorithm", sel("hash-algo", ["SHA-256", "SHA-1", "SHA-384", "SHA-512"], "SHA-256")),
+      btn("hash-go", "Generate hash", true), btn("hash-copy", "📋 Copy hash")) +
+  F("Hash (hex)", area("hash-out", "Hash appears here…", 3, true), true),
+  function () {
+    on("hash-go", "click", function () {
+      if (!crypto.subtle) { status("hash", "err", "This browser does not support Web Crypto hashing."); return; }
+      crypto.subtle.digest(v("hash-algo"), new TextEncoder().encode(v("hash-in"))).then(function (buf) {
+        document.getElementById("hash-out").value =
+          Array.prototype.map.call(new Uint8Array(buf), function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+        status("hash", "ok", "✅ " + v("hash-algo") + " hash generated locally.");
+      }, function (e) { err("hash", e); });
+    });
+    on("hash-copy", "click", function () { copyText(v("hash-out"), this); });
+  });
+defPanel("password", "🔐 Password Generator", "Strong random passwords using your device's secure random generator. Nothing is sent anywhere.",
+  row(F("Length", inp("password-len", "number", "16", 16, ' min="4" max="64"'))) +
+  '<div class="checks"><label><input type="checkbox" id="pw-upper" checked> A–Z</label>' +
+  '<label><input type="checkbox" id="pw-lower" checked> a–z</label>' +
+  '<label><input type="checkbox" id="pw-digits" checked> 0–9</label>' +
+  '<label><input type="checkbox" id="pw-symbols" checked> Symbols !@#</label></div>' +
+  row(btn("password-go", "Generate password", true), btn("password-copy", "📋 Copy")) +
+  F("Your password", inp("password-out", "text", "", "", ' class="mono" readonly'), true) +
+  '<div class="out" id="out-password"></div>',
+  function () {
+    function go() {
+      try {
+        var pw = C.generatePassword(parseInt(v("password-len"), 10) || 16, {
+          upper: document.getElementById("pw-upper").checked,
+          lower: document.getElementById("pw-lower").checked,
+          digits: document.getElementById("pw-digits").checked,
+          symbols: document.getElementById("pw-symbols").checked
+        });
+        document.getElementById("password-out").value = pw;
+        out("password", "Strength: <b>" + C.passwordStrength(pw) + "</b> · " + pw.length + " characters. Store it in a password manager — don't reuse it.");
+        clearStatus("password");
+      } catch (e) { err("password", e); }
+    }
+    on("password-go", "click", go); go();
+    on("password-copy", "click", function () { copyText(v("password-out"), this); });
+  });
+
+/* Color / gradient / shadow */
+defPanel("color", "🎨 Color Picker", "Pick a colour and get HEX, RGB and HSL values plus matching shades. Tap a shade to use it.",
+  row(F("Pick a colour", inp("color-pick", "color", "", "#6d28d9")),
+      F("HEX", inp("color-hex", "text", "#6d28d9", "#6d28d9", ' class="mono"'))) +
+  '<div id="out-color"></div><div class="swatch-row" id="color-shades"></div>',
+  function () {
+    function show(hex) {
+      try {
+        var rgb = C.hexToRgb(hex), hsl = C.rgbToHsl(rgb.r, rgb.g, rgb.b);
+        document.getElementById("color-pick").value = hex;
+        document.getElementById("color-hex").value = hex;
+        out("color", cells([["HEX", hex.toUpperCase()],
+          ["RGB", "rgb(" + rgb.r + ", " + rgb.g + ", " + rgb.b + ")"],
+          ["HSL", "hsl(" + hsl.h + ", " + hsl.s + "%, " + hsl.l + "%)"]]));
+        var shades = "";
+        [92, 80, 65, 50, 38, 26, 15].forEach(function (l) {
+          var c = "hsl(" + hsl.h + "," + hsl.s + "%," + l + "%)";
+          shades += '<button type="button" class="swatch" data-shade="' + c + '" style="background:' + c + '" aria-label="Shade ' + c + '"></button>';
+        });
+        setHTML("color-shades", shades);
+        $$("#color-shades .swatch").forEach(function (s) {
+          s.addEventListener("click", function () { copyText(s.dataset.shade, null); status("color", "ok", "Copied " + s.dataset.shade); });
+        });
+        clearStatus("color");
+      } catch (e) { err("color", e); }
+    }
+    on("color-pick", "input", function () { show(this.value); });
+    on("color-hex", "change", function () { show(this.value.trim()); });
+    show("#6d28d9");
+  });
+defPanel("gradient", "🌈 Gradient Generator", "Pick two colours and an angle — copy ready CSS for your website.",
+  row(F("Colour 1", inp("gradient-c1", "color", "", "#6d28d9")),
+      F("Colour 2", inp("gradient-c2", "color", "", "#f43f5e")),
+      F("Angle (deg)", inp("gradient-angle", "number", "135", 135, ' min="0" max="360"'))) +
+  '<div class="gradient-box" id="gradient-box"></div>' +
+  row(btn("gradient-copy", "📋 Copy CSS", true)) +
+  F("CSS", inp("gradient-css", "text", "", "", ' class="mono" readonly'), true),
+  function () {
+    function update() {
+      var css = "background: linear-gradient(" + (v("gradient-angle") || 135) + "deg, " + v("gradient-c1") + ", " + v("gradient-c2") + ");";
+      document.getElementById("gradient-box").style.background =
+        "linear-gradient(" + (v("gradient-angle") || 135) + "deg," + v("gradient-c1") + "," + v("gradient-c2") + ")";
+      document.getElementById("gradient-css").value = css;
+    }
+    ["gradient-c1", "gradient-c2", "gradient-angle"].forEach(function (id) { on(id, "input", update); });
+    on("gradient-copy", "click", function () { copyText(v("gradient-css"), this); });
+    update();
+  });
+defPanel("shadow", "🌫️ CSS Box Shadow Generator", "Move the sliders, watch the shadow, copy the CSS.",
+  row(F("X offset (px)", inp("shadow-x", "range", "", 0, ' min="-50" max="50"')),
+      F("Y offset (px)", inp("shadow-y", "range", "", 18, ' min="-50" max="50"')),
+      F("Blur (px)", inp("shadow-blur", "range", "", 40, ' min="0" max="100"')),
+      F("Spread (px)", inp("shadow-spread", "range", "", 0, ' min="-30" max="30"')),
+      F("Colour", inp("shadow-color", "color", "", "#6d28d9")),
+      F("Opacity %", inp("shadow-opacity", "range", "", 35, ' min="0" max="100"'))) +
+  '<div class="shadow-stage"><div class="shadow-box" id="shadow-box">Tech Ashkira</div></div>' +
+  row(btn("shadow-copy", "📋 Copy CSS", true)) +
+  F("CSS", inp("shadow-css", "text", "", "", ' class="mono" readonly'), true),
+  function () {
+    function update() {
+      var rgb; try { rgb = C.hexToRgb(v("shadow-color")); } catch (e) { rgb = { r: 109, g: 40, b: 217 }; }
+      var val = v("shadow-x") + "px " + v("shadow-y") + "px " + v("shadow-blur") + "px " + v("shadow-spread") +
+        "px rgba(" + rgb.r + "," + rgb.g + "," + rgb.b + "," + (v("shadow-opacity") / 100) + ")";
+      document.getElementById("shadow-box").style.boxShadow = val;
+      document.getElementById("shadow-css").value = "box-shadow: " + val + ";";
+    }
+    ["shadow-x", "shadow-y", "shadow-blur", "shadow-spread", "shadow-color", "shadow-opacity"]
+      .forEach(function (id) { on(id, "input", update); });
+    on("shadow-copy", "click", function () { copyText(v("shadow-css"), this); });
+    update();
+  });
+
+/* Markdown editor */
+defPanel("markdown", "⬇️ Markdown Editor", "Write Markdown on top, see the preview below. Download as .md or copy the HTML.",
+  F("Markdown", area("markdown-in", "# Hello Tech Ashkira\n\nWrite **bold**, *italic* and `code`.\n\n- Merge PDF\n- Split PDF\n- Java tips", 9, true), true) +
+  row(btn("markdown-download", "⬇ Download .md", true), btn("markdown-copy", "📋 Copy HTML")) +
+  '<div class="md-preview" id="markdown-preview"></div>',
+  function () {
+    document.getElementById("markdown-in").value = "# Hello Tech Ashkira\n\nWrite **bold**, *italic* and `code`.\n\n- Merge PDF\n- Split PDF\n- Java tips";
+    function update() { setHTML("markdown-preview", C.markdownToHtml(v("markdown-in"))); }
+    on("markdown-in", "input", update); update();
+    on("markdown-download", "click", function () { downloadText(v("markdown-in"), "tech-ashkira-notes.md", "text/markdown"); });
+    on("markdown-copy", "click", function () { copyText(C.markdownToHtml(v("markdown-in")), this); });
+  });
+
+/* ---------- Calculators ---------- */
+function calcPanel(id, title, sub, fields, buttonLabel, compute) {
+  defPanel(id, title, sub, row(fields) + row(btn(id + "-go", buttonLabel, true)) +
+    '<div id="out-' + id + '"></div>',
+    function () {
+      function go() {
+        try { out(id, compute()); clearStatus(id); } catch (e) { err(id, e); }
+      }
+      on(id + "-go", "click", go);
+    });
+}
+defPanel("cgpa", "🎓 CGPA Calculator",
+  "One subject per line: Subject, Credits, Grade points (out of 10). Example below — edit with your subjects.",
+  F("Subjects", area("cgpa-in", "Maths, 4, 9\nPhysics, 3, 8\nProgramming, 4, 10\nEnglish, 2, 9", 6, true), true) +
+  row(btn("cgpa-go", "Calculate CGPA", true)) + '<div id="out-cgpa"></div>',
+  function () {
+    document.getElementById("cgpa-in").value = "Maths, 4, 9\nPhysics, 3, 8\nProgramming, 4, 10\nEnglish, 2, 9";
+    on("cgpa-go", "click", function () {
+      try {
+        var rows = v("cgpa-in").split("\n").filter(function (l) { return l.trim(); }).map(function (l) {
+          var p = l.split(",").map(function (x) { return x.trim(); });
+          return { credits: p[p.length - 2], grade: p[p.length - 1] };
+        });
+        var r = C.cgpa(rows);
+        out("cgpa", cells([["CGPA", r.cgpa + " / 10"], ["Total credits", r.totalCredits],
+          ["Approx. percentage", r.percentageApprox + "%"]]) +
+          '<p class="session-note">Percentage uses the common CGPA × 9.5 formula — your college formula may differ, so confirm with your institution.</p>');
+        clearStatus("cgpa");
+      } catch (e) { err("cgpa", e); }
+    });
+  });
+calcPanel("percentage", "% Percentage Calculator", "Marks percentage and percentage increase / decrease.",
+  F("Marks obtained / part", inp("percentage-part", "number", "450", 450)) +
+  F("Total marks / whole", inp("percentage-whole", "number", "500", 500)) +
+  F("Old value (for change)", inp("percentage-old", "number", "100", 100)) +
+  F("New value (for change)", inp("percentage-new", "number", "125", 125)),
+  "Calculate percentage",
+  function () {
+    return cells([["Percentage", C.percentage(v("percentage-part"), v("percentage-whole")) + "%"],
+      ["Change", C.percentChange(v("percentage-old"), v("percentage-new")) + "%"]]);
+  });
+calcPanel("attendance", "🏫 Attendance Calculator", "Check your attendance, how many classes you can bunk, or how many you must attend to reach the target.",
+  F("Classes attended", inp("attendance-attended", "number", "30", 30)) +
+  F("Total classes held", inp("attendance-total", "number", "40", 40)) +
+  F("Target %", inp("attendance-target", "number", "75", 75)),
+  "Check attendance",
+  function () {
+    var r = C.attendance(v("attendance-attended"), v("attendance-total"), v("attendance-target"));
+    var advice = r.needed > 0
+      ? "Attend the next " + r.needed + " class" + (r.needed === 1 ? "" : "es") + " without missing to reach " + r.target + "%."
+      : "You can miss up to " + r.canBunk + " class" + (r.canBunk === 1 ? "" : "es") + " and stay at or above " + r.target + "%.";
+    return cells([["Attendance", r.percent + "%"], ["Target", r.target + "%"]]) +
+      '<div class="out"><b>' + C.esc(advice) + "</b></div>";
+  });
+calcPanel("age", "🎂 Age Calculator", "Your exact age in years, months and days — plus the next birthday countdown.",
+  F("Date of birth", inp("age-dob", "date", "", "2000-01-01")),
+  "Calculate age",
+  function () {
+    var r = C.ageFrom(v("age-dob"));
+    return cells([["Age", r.years + " yrs " + r.months + " mo " + r.days + " days"],
+      ["Total days lived", r.totalDays.toLocaleString("en-IN")],
+      ["Next birthday in", r.nextBirthdayInDays + " days"]]);
+  });
+calcPanel("emi", "🏦 EMI Calculator", "Monthly EMI for home, car or personal loans. Estimate only — bank charges and rates vary.",
+  F("Loan amount (₹)", inp("emi-principal", "number", "500000", 500000)) +
+  F("Interest rate (% / year)", inp("emi-rate", "number", "9", 9, ' step="0.1"')) +
+  F("Tenure (years)", inp("emi-years", "number", "5", 5, ' step="0.5"')),
+  "Calculate EMI",
+  function () {
+    var r = C.emi(v("emi-principal"), v("emi-rate"), v("emi-years"));
+    return cells([["Monthly EMI", C.inr(r.monthly)], ["Total interest", C.inr(r.totalInterest)],
+      ["Total payable", C.inr(r.totalPayable)], ["Payments", r.months + " months"]]);
+  });
+calcPanel("sip", "📈 SIP Calculator", "Estimate mutual fund SIP growth. Market returns are not guaranteed — this is a maths estimate, not investment advice.",
+  F("Monthly SIP (₹)", inp("sip-monthly", "number", "5000", 5000)) +
+  F("Expected return (% / year)", inp("sip-return", "number", "12", 12, ' step="0.5"')) +
+  F("Duration (years)", inp("sip-years", "number", "10", 10)),
+  "Calculate SIP growth",
+  function () {
+    var r = C.sip(v("sip-monthly"), v("sip-return"), v("sip-years"));
+    return cells([["Future value (est.)", C.inr(r.futureValue)], ["You invest", C.inr(r.invested)],
+      ["Estimated gains", C.inr(r.gains)]]);
+  });
+calcPanel("gst", "🧾 GST Calculator", "Add GST to a price or remove GST from a bill amount, with CGST / SGST split.",
+  F("Amount (₹)", inp("gst-amount", "number", "1000", 1000)) +
+  F("GST rate %", sel("gst-rate", ["5", "12", "18", "28", "0"], "18")) +
+  F("Mode", sel("gst-mode", [["add", "Add GST"], ["remove", "Remove GST (inclusive)"]], "add")),
+  "Calculate GST",
+  function () {
+    var r = C.gst(v("gst-amount"), v("gst-rate"), v("gst-mode"));
+    return cells([["Base amount", C.inr(r.base)], ["GST", C.inr(r.tax)],
+      ["CGST", C.inr(r.cgst)], ["SGST", C.inr(r.sgst)], ["Total", C.inr(r.total)]]);
+  });
+calcPanel("discount", "🏷️ Discount Calculator", "Sale price after discount — and exactly how much you save.",
+  F("Original price (₹)", inp("discount-price", "number", "1999", 1999)) +
+  F("Discount %", inp("discount-percent", "number", "40", 40)),
+  "Calculate discount",
+  function () {
+    var r = C.discount(v("discount-price"), v("discount-percent"));
+    return cells([["You pay", C.inr(r.finalPrice)], ["You save", C.inr(r.saved)]]);
+  });
+
+/* Unit converter */
+defPanel("unit", "📏 Unit Converter", "Length, weight, volume, speed, area, data and temperature.",
+  row(F("Category", sel("unit-cat", [["length", "Length"], ["weight", "Weight"], ["volume", "Volume"],
+      ["speed", "Speed"], ["area", "Area"], ["data", "Data"], ["temperature", "Temperature"]], "length")) +
+    F("Value", inp("unit-value", "number", "1", 1, ' step="any"')) +
+    F("From", sel("unit-from", Object.keys(C.UNITS.length), "km")) +
+    F("To", sel("unit-to", Object.keys(C.UNITS.length), "m"))) +
+  row(btn("unit-go", "Convert", true), btn("unit-swap", "⇄ Swap")) +
+  '<div class="out" id="out-unit"></div>',
+  function () {
+    function fillUnits() {
+      var cat = v("unit-cat");
+      var units = cat === "temperature" ? ["°C", "°F", "K"] : Object.keys(C.UNITS[cat]);
+      ["unit-from", "unit-to"].forEach(function (id, i) {
+        var el = document.getElementById(id);
+        el.innerHTML = units.map(function (u) { return '<option value="' + u + '">' + u + "</option>"; }).join("");
+        el.selectedIndex = i === 0 ? 0 : Math.min(1, units.length - 1);
+      });
+    }
+    function go() {
+      try {
+        var r = C.unitConvert(v("unit-value"), v("unit-cat"), v("unit-from"), v("unit-to"));
+        out("unit", '<span class="big-num">' + C.esc(v("unit-value")) + " " + C.esc(v("unit-from")) +
+          " = " + C.esc(String(Math.round(r * 100000) / 100000)) + " " + C.esc(v("unit-to")) + "</span>");
+        clearStatus("unit");
+      } catch (e) { err("unit", e); }
+    }
+    on("unit-cat", "change", function () { fillUnits(); go(); });
+    on("unit-go", "click", go);
+    on("unit-swap", "click", function () {
+      var a = v("unit-from");
+      document.getElementById("unit-from").value = v("unit-to");
+      document.getElementById("unit-to").value = a; go();
+    });
+    go();
+  });
+
+/* Currency converter — honest offline indicative rates, editable */
+var FX = { INR: 83.5, USD: 1, EUR: 0.92, GBP: 0.79, AED: 3.67, SGD: 1.34, AUD: 1.52, JPY: 155, CAD: 1.36, CHF: 0.88 };
+defPanel("currency", "💱 Currency Converter",
+  "Offline indicative rates (per 1 USD) — edit the rate with today's value for an exact conversion. This tool does not fetch live exchange rates.",
+  row(F("Amount", inp("currency-amount", "number", "100", 100, ' step="any"')) +
+    F("From", sel("currency-from", Object.keys(FX), "USD")) +
+    F("To", sel("currency-to", Object.keys(FX), "INR")) +
+    F("Rate: 1 unit From = ? To", inp("currency-rate", "number", "", "", ' step="any"'))) +
+  row(btn("currency-go", "Convert", true), btn("currency-swap", "⇄ Swap")) +
+  '<div class="out" id="out-currency"></div>',
+  function () {
+    function syncRate() {
+      var rate = FX[v("currency-to")] / FX[v("currency-from")];
+      document.getElementById("currency-rate").value = Math.round(rate * 10000) / 10000;
+    }
+    function go() {
+      var amount = parseFloat(v("currency-amount")), rate = parseFloat(v("currency-rate"));
+      if (!isFinite(amount) || !isFinite(rate)) { status("currency", "err", "Enter an amount and a rate."); return; }
+      out("currency", '<span class="big-num">' + C.esc(v("currency-amount")) + " " + v("currency-from") +
+        " = " + (Math.round(amount * rate * 100) / 100).toLocaleString("en-IN") + " " + v("currency-to") + "</span>" +
+        '<p class="session-note">Using rate 1 ' + v("currency-from") + " = " + rate + " " + v("currency-to") +
+        ". Indicative only — check your bank / exchange for the live rate before transacting.</p>");
+      clearStatus("currency");
+    }
+    on("currency-from", "change", syncRate); on("currency-to", "change", syncRate);
+    on("currency-go", "click", go);
+    on("currency-swap", "click", function () {
+      var a = v("currency-from");
+      document.getElementById("currency-from").value = v("currency-to");
+      document.getElementById("currency-to").value = a; syncRate(); go();
+    });
+    syncRate(); go();
+  });
+
+/* Time zone converter */
+var ZONES = ["Asia/Kolkata", "Asia/Dubai", "Asia/Singapore", "Asia/Tokyo", "Europe/London",
+  "Europe/Paris", "America/New_York", "America/Chicago", "America/Los_Angeles", "Australia/Sydney", "UTC"];
+defPanel("timezone", "🌍 Time Zone Converter", "Convert a date & time between time zones — handy for meetings and interviews.",
+  row(F("Date & time", inp("timezone-when", "datetime-local", "", "")) +
+    F("From zone", sel("timezone-from", ZONES, "Asia/Kolkata")) +
+    F("To zone", sel("timezone-to", ZONES, "America/New_York"))) +
+  row(btn("timezone-go", "Convert time", true), btn("timezone-now", "Use current time")) +
+  '<div class="out" id="out-timezone"></div>',
+  function () {
+    function setNow() {
+      var d = new Date(), pad = function (n) { return ("0" + n).slice(-2); };
+      document.getElementById("timezone-when").value =
+        d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + "T" + pad(d.getHours()) + ":" + pad(d.getMinutes());
+    }
+    function zoneOffsetMinutes(zone, date) {
+      var dtf = new Intl.DateTimeFormat("en-US", { timeZone: zone, hour12: false,
+        year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      var parts = {};
+      dtf.formatToParts(date).forEach(function (p) { parts[p.type] = p.value; });
+      var asUTC = Date.UTC(+parts.year, +parts.month - 1, +parts.day, +parts.hour % 24, +parts.minute, +parts.second);
+      return (asUTC - date.getTime()) / 60000;
+    }
+    function go() {
+      try {
+        var raw = v("timezone-when");
+        if (!raw) throw new Error("Pick a date and time first.");
+        var naive = new Date(raw + ":00Z");
+        var utcMs = naive.getTime() - zoneOffsetMinutes(v("timezone-from"), naive) * 60000;
+        var instant = new Date(utcMs);
+        var fmt = function (zone) {
+          return new Intl.DateTimeFormat("en-IN", { timeZone: zone, weekday: "short", day: "numeric",
+            month: "short", year: "numeric", hour: "numeric", minute: "2-digit", hour12: true }).format(instant);
+        };
+        out("timezone", cells([[v("timezone-from"), fmt(v("timezone-from"))], [v("timezone-to"), fmt(v("timezone-to"))]]));
+        clearStatus("timezone");
+      } catch (e) { err("timezone", e); }
+    }
+    on("timezone-go", "click", go);
+    on("timezone-now", "click", function () { setNow(); go(); });
+    setNow(); go();
+  });
+
+/* ---------- Productivity ---------- */
+function beep() {
+  try {
+    var ctx = new (window.AudioContext || window.webkitAudioContext)();
+    [880, 880, 1320].forEach(function (f, i) {
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.frequency.value = f; o.connect(g); g.connect(ctx.destination);
+      g.gain.setValueAtTime(0.18, ctx.currentTime + i * 0.22);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.22 + 0.2);
+      o.start(ctx.currentTime + i * 0.22); o.stop(ctx.currentTime + i * 0.22 + 0.22);
+    });
+  } catch (e) {}
+}
+function fmtClock(totalSeconds) {
+  totalSeconds = Math.max(0, Math.round(totalSeconds));
+  var m = Math.floor(totalSeconds / 60), s = totalSeconds % 60;
+  return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+}
+defPanel("pomodoro", "🍅 Pomodoro Timer", "Focus 25 minutes, break 5. Four focus rounds = one set. Keep this tab open while it runs.",
+  '<div class="timer-label" id="pomodoro-label">Focus time</div>' +
+  '<div class="timer-display" id="pomodoro-display">25:00</div>' +
+  row(F("Focus (min)", inp("pomodoro-focus", "number", "25", 25, ' min="1" max="120"')) +
+    F("Break (min)", inp("pomodoro-break", "number", "5", 5, ' min="1" max="60"'))) +
+  row(btn("pomodoro-start", "▶ Start", true), btn("pomodoro-pause", "⏸ Pause"), btn("pomodoro-reset", "↺ Reset")) +
+  '<div class="out" id="out-pomodoro"></div>',
+  function () {
+    var mode = "focus", remaining = 25 * 60, timer = null, rounds = 0;
+    function render() {
+      document.getElementById("pomodoro-display").textContent = fmtClock(remaining);
+      document.getElementById("pomodoro-label").textContent =
+        (mode === "focus" ? "🎯 Focus time" : "☕ Break time") + " · rounds done: " + rounds;
+    }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+    function tick() {
+      remaining--;
+      if (remaining <= 0) {
+        beep(); stop();
+        if (mode === "focus") { rounds++; mode = "break"; remaining = (parseInt(v("pomodoro-break"), 10) || 5) * 60; }
+        else { mode = "focus"; remaining = (parseInt(v("pomodoro-focus"), 10) || 25) * 60; }
+        status("pomodoro", "ok", mode === "break" ? "🎉 Focus round complete — take your break!" : "Break over — next focus round ready.");
+      }
+      render();
+    }
+    on("pomodoro-start", "click", function () {
+      if (timer) return;
+      if (remaining <= 0) remaining = (parseInt(v("pomodoro-focus"), 10) || 25) * 60;
+      timer = setInterval(tick, 1000); clearStatus("pomodoro");
+    });
+    on("pomodoro-pause", "click", stop);
+    on("pomodoro-reset", "click", function () {
+      stop(); mode = "focus"; rounds = 0;
+      remaining = (parseInt(v("pomodoro-focus"), 10) || 25) * 60; render(); clearStatus("pomodoro");
+    });
+    render();
+  });
+defPanel("stopwatch", "⏱️ Stopwatch & Timer", "Stopwatch with laps, plus a simple countdown timer.",
+  '<div class="timer-label">Stopwatch</div><div class="timer-display" id="stopwatch-display">00:00.0</div>' +
+  row(btn("stopwatch-start", "▶ Start", true), btn("stopwatch-lap", "🏁 Lap"), btn("stopwatch-reset", "↺ Reset")) +
+  '<div class="out" id="out-stopwatch"></div>' +
+  '<div class="timer-label" style="margin-top:26px">Countdown timer</div>' +
+  '<div class="timer-display" id="timer-display">05:00</div>' +
+  row(F("Minutes", inp("timer-minutes", "number", "5", 5, ' min="1" max="600"'))) +
+  row(btn("timer-start", "▶ Start timer", true), btn("timer-reset", "↺ Reset timer")),
+  function () {
+    var startAt = 0, elapsed = 0, raf = null, laps = [];
+    function fmt(ms) {
+      var t = Math.floor(ms / 100), s = Math.floor(t / 10), m = Math.floor(s / 60);
+      return (m < 10 ? "0" : "") + m + ":" + (s % 60 < 10 ? "0" : "") + (s % 60) + "." + (t % 10);
+    }
+    function render() {
+      document.getElementById("stopwatch-display").textContent = fmt(elapsed + (startAt ? Date.now() - startAt : 0));
+      if (startAt) raf = requestAnimationFrame(render);
+    }
+    on("stopwatch-start", "click", function () {
+      if (startAt) { elapsed += Date.now() - startAt; startAt = 0; this.textContent = "▶ Start"; render(); }
+      else { startAt = Date.now(); this.textContent = "⏸ Pause"; render(); }
+    });
+    on("stopwatch-lap", "click", function () {
+      laps.push(fmt(elapsed + (startAt ? Date.now() - startAt : 0)));
+      out("stopwatch", laps.map(function (l, i) { return "Lap " + (i + 1) + ": <b>" + l + "</b>"; }).join("<br>"));
+    });
+    on("stopwatch-reset", "click", function () {
+      startAt = 0; elapsed = 0; laps = []; out("stopwatch", "");
+      document.getElementById("stopwatch-start").textContent = "▶ Start"; render();
+    });
+    var tRemaining = 300, tTimer = null;
+    function tRender() { document.getElementById("timer-display").textContent = fmtClock(tRemaining); }
+    on("timer-start", "click", function () {
+      if (tTimer) { clearInterval(tTimer); tTimer = null; this.textContent = "▶ Start timer"; return; }
+      if (tRemaining <= 0) tRemaining = (parseInt(v("timer-minutes"), 10) || 5) * 60;
+      this.textContent = "⏸ Pause timer";
+      var self = this;
+      tTimer = setInterval(function () {
+        tRemaining--; tRender();
+        if (tRemaining <= 0) {
+          clearInterval(tTimer); tTimer = null; self.textContent = "▶ Start timer"; beep();
+          status("stopwatch", "ok", "⏰ Time up!");
+        }
+      }, 1000);
+    });
+    on("timer-reset", "click", function () {
+      if (tTimer) { clearInterval(tTimer); tTimer = null; }
+      tRemaining = (parseInt(v("timer-minutes"), 10) || 5) * 60; tRender();
+      document.getElementById("timer-start").textContent = "▶ Start timer";
+    });
+    on("timer-minutes", "change", function () {
+      if (!tTimer) { tRemaining = (parseInt(v("timer-minutes"), 10) || 5) * 60; tRender(); }
+    });
+    render(); tRender();
+  });
+defPanel("todo", "✅ To-Do List", "A quick task list for this session. It lives only in this tab — download it if you want to keep it.",
+  row(F("New task", inp("todo-in", "text", "e.g. Revise Spring Boot notes")), btn("todo-add", "Add task", true)) +
+  '<ul class="todo-list" id="todo-list"></ul>' +
+  row(btn("todo-clear", "Clear completed"), btn("todo-download", "⬇ Download list")),
+  function () {
+    var tasks = [];
+    function render() {
+      var ul = document.getElementById("todo-list");
+      ul.innerHTML = tasks.length ? "" : '<li style="color:var(--muted)">No tasks yet — add your first one above.</li>';
+      tasks.forEach(function (t, i) {
+        var li = document.createElement("li");
+        var toggle = document.createElement("button");
+        toggle.className = "icon-btn"; toggle.textContent = t.done ? "✅" : "⬜";
+        toggle.setAttribute("aria-label", (t.done ? "Mark not done: " : "Mark done: ") + t.text);
+        toggle.addEventListener("click", function () { t.done = !t.done; render(); });
+        var span = document.createElement("span");
+        span.textContent = t.text; if (t.done) span.className = "done-text";
+        var spacer = document.createElement("span"); spacer.className = "spacer";
+        var rm = document.createElement("button");
+        rm.className = "icon-btn"; rm.textContent = "✕"; rm.setAttribute("aria-label", "Delete " + t.text);
+        rm.addEventListener("click", function () { tasks.splice(i, 1); render(); });
+        li.appendChild(toggle); li.appendChild(span); li.appendChild(spacer); li.appendChild(rm);
+        ul.appendChild(li);
+      });
+      var done = tasks.filter(function (t) { return t.done; }).length;
+      if (tasks.length) status("todo", "info", done + " of " + tasks.length + " tasks done.");
+      else clearStatus("todo");
+    }
+    function add() {
+      var text = v("todo-in").trim();
+      if (!text) return;
+      tasks.push({ text: text, done: false });
+      document.getElementById("todo-in").value = ""; render();
+    }
+    on("todo-add", "click", add);
+    on("todo-in", "keydown", function (e) { if (e.key === "Enter") add(); });
+    on("todo-clear", "click", function () { tasks = tasks.filter(function (t) { return !t.done; }); render(); });
+    on("todo-download", "click", function () {
+      downloadText(tasks.map(function (t) { return (t.done ? "[x] " : "[ ] ") + t.text; }).join("\n") || "No tasks",
+        "tech-ashkira-todo.txt");
+    });
+    render();
+  });
+defPanel("notes", "🗒️ Notes Maker", "Jot quick notes, see the word count, then copy or download. Notes stay in this tab only.",
+  F("Title", inp("notes-title", "text", "e.g. TNPSC revision — Day 3"), true) +
+  F("Note", area("notes-in", "Write your note here…", 9), true) +
+  row(btn("notes-download", "⬇ Download .txt", true), btn("notes-copy", "📋 Copy note")) +
+  '<div class="out" id="out-notes"></div>',
+  function () {
+    function full() { return (v("notes-title") ? v("notes-title") + "\n\n" : "") + v("notes-in"); }
+    on("notes-in", "input", function () {
+      var s = C.textStats(v("notes-in"));
+      out("notes", s.words + " words · " + s.chars + " characters");
+    });
+    on("notes-download", "click", function () { downloadText(full(), "tech-ashkira-note.txt"); });
+    on("notes-copy", "click", function () { copyText(full(), this); });
+  });
+
+/* ---------- Media tools ---------- */
+defPanel("pdfjpg", "📄 PDF to JPG", "Every page becomes a JPG image, rendered in your browser. Large PDFs may take a few seconds.",
+  dropZone("pdfjpg", "📄", "Drag & drop a PDF here", "pages are converted on your device", "application/pdf,.pdf", false) +
+  row(F("Quality / size", sel("pdfjpg-scale", [["1.5", "Standard (fast)"], ["2.5", "High quality"], ["3.5", "Print quality (slow)"]], "2.5"))) +
+  '<div class="page-thumbs" id="pdfjpg-pages"></div>',
+  function () {
+    wireDrop2("pdfjpg", function (files) {
+      var f = files.filter(function (x) { return x.type === "application/pdf" || /\.pdf$/i.test(x.name); })[0];
+      if (!f) { status("pdfjpg", "err", "Please choose a PDF file."); return; }
+      if (!window.pdfjsLib) { status("pdfjpg", "err", "PDF renderer could not load — check your connection and refresh."); return; }
+      pdfjsLib.GlobalWorkerOptions.workerSrc =
+        "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js";
+      status("pdfjpg", "info", "Converting " + f.name + "…");
+      setHTML("pdfjpg-pages", "");
+      f.arrayBuffer().then(function (buf) { return pdfjsLib.getDocument({ data: buf }).promise; })
+      .then(function (pdf) {
+        var scale = parseFloat(v("pdfjpg-scale")) || 2.5, chain = Promise.resolve();
+        var container = document.getElementById("pdfjpg-pages");
+        for (var p = 1; p <= pdf.numPages; p++) {
+          (function (pageNum) {
+            chain = chain.then(function () { return pdf.getPage(pageNum); }).then(function (page) {
+              var viewport = page.getViewport({ scale: scale });
+              var canvas = document.createElement("canvas");
+              canvas.width = viewport.width; canvas.height = viewport.height;
+              return page.render({ canvasContext: canvas.getContext("2d"), viewport: viewport }).promise
+                .then(function () {
+                  return new Promise(function (resolve) {
+                    canvas.toBlob(function (blob) {
+                      var url = URL.createObjectURL(blob);
+                      var fig = document.createElement("figure");
+                      fig.innerHTML = '<img alt="Page ' + pageNum + ' as JPG" src="' + url + '">' +
+                        "<figcaption>Page " + pageNum + " · " + fmtBytes(blob.size) + "</figcaption>";
+                      var a = document.createElement("a");
+                      a.className = "btn btn-primary"; a.href = url;
+                      a.download = "tech-ashkira-page-" + pageNum + ".jpg"; a.textContent = "⬇ JPG";
+                      fig.appendChild(a); container.appendChild(fig); resolve();
+                    }, "image/jpeg", 0.92);
+                  });
+                });
+            });
+          })(p);
+        }
+        return chain.then(function () {
+          status("pdfjpg", "ok", "✅ Converted " + pdf.numPages + " page" + (pdf.numPages === 1 ? "" : "s") + " — tap ⬇ JPG under each page.");
+        });
+      }).catch(function (e) { err("pdfjpg", new Error("Could not convert this PDF — it may be password-protected. (" + e.message + ")")); });
+    });
+  });
+
+defPanel("resize", "📐 Resize Image", "Set exact pixel dimensions — aspect ratio stays locked unless you unlock it.",
+  dropZone("resize", "📐", "Drag & drop an image here", "JPG, PNG or WebP", "image/*", false) +
+  row(F("Width (px)", inp("resize-w", "number", "800", "", ' min="1"')),
+      F("Height (px)", inp("resize-h", "number", "600", "", ' min="1"')),
+      F("Format", sel("resize-format", [["image/jpeg", "JPG"], ["image/png", "PNG"], ["image/webp", "WebP"]], "image/jpeg"))) +
+  '<div class="checks"><label><input type="checkbox" id="resize-lock" checked> Lock aspect ratio</label></div>' +
+  row(btn("resize-go", "Resize image", true), '<a class="btn btn-ghost" id="resize-download" hidden download>⬇ Download</a>') +
+  '<div class="preview-wrap" id="resize-preview"></div>',
+  function () {
+    var file = null, natural = { w: 0, h: 0 }, outUrl = null;
+    wireDrop2("resize", function (files) {
+      file = files.filter(function (x) { return /^image\//.test(x.type); })[0];
+      if (!file) { status("resize", "err", "Please choose an image file."); return; }
+      loadImage(file).then(function (r) {
+        natural = { w: r.img.naturalWidth, h: r.img.naturalHeight };
+        document.getElementById("resize-w").value = natural.w;
+        document.getElementById("resize-h").value = natural.h;
+        status("resize", "info", file.name + " is " + natural.w + "×" + natural.h + "px (" + fmtBytes(file.size) + "). Set the new size and tap Resize.");
+        URL.revokeObjectURL(r.url);
+      }).catch(function (e) { err("resize", e); });
+    });
+    on("resize-w", "input", function () {
+      if (document.getElementById("resize-lock").checked && natural.w) {
+        document.getElementById("resize-h").value = Math.round(parseFloat(this.value) * natural.h / natural.w) || "";
+      }
+    });
+    on("resize-h", "input", function () {
+      if (document.getElementById("resize-lock").checked && natural.h) {
+        document.getElementById("resize-w").value = Math.round(parseFloat(this.value) * natural.w / natural.h) || "";
+      }
+    });
+    on("resize-go", "click", function () {
+      if (!file) { status("resize", "err", "Choose an image first."); return; }
+      var w = parseInt(v("resize-w"), 10), h = parseInt(v("resize-h"), 10);
+      if (!(w > 0) || !(h > 0) || w > 10000 || h > 10000) { status("resize", "err", "Enter width and height between 1 and 10000 px."); return; }
+      loadImage(file).then(function (r) {
+        var canvas = document.createElement("canvas"); canvas.width = w; canvas.height = h;
+        var ctx = canvas.getContext("2d");
+        if (v("resize-format") === "image/jpeg") { ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, w, h); }
+        ctx.drawImage(r.img, 0, 0, w, h);
+        canvas.toBlob(function (blob) {
+          URL.revokeObjectURL(r.url);
+          if (!blob) { status("resize", "err", "Resize failed in this browser."); return; }
+          if (outUrl) URL.revokeObjectURL(outUrl);
+          outUrl = URL.createObjectURL(blob);
+          var ext = v("resize-format") === "image/png" ? "png" : v("resize-format") === "image/webp" ? "webp" : "jpg";
+          var dl = document.getElementById("resize-download");
+          dl.href = outUrl; dl.download = "tech-ashkira-resized." + ext; dl.hidden = false;
+          setHTML("resize-preview", '<img alt="Resized image preview" src="' + outUrl + '">');
+          status("resize", "ok", "✅ Resized to " + w + "×" + h + "px · " + fmtBytes(blob.size) + ". Tap Download.");
+        }, v("resize-format"), 0.92);
+      }).catch(function (e) { err("resize", e); });
+    });
+  });
+
+defPanel("passport", "🪪 Passport Photo Maker",
+  "Makes a 35×45mm passport photo (413×531px) plus a 4×6 inch sheet with 8 copies for printing. Use a front-facing photo with a plain background; adjust zoom so the face fills the frame. Background is not auto-removed.",
+  dropZone("passport", "🪪", "Drag & drop your photo here", "front-facing, good light, plain background", "image/*", false) +
+  row(F("Zoom %", inp("passport-zoom", "range", "", 100, ' min="60" max="220"')),
+      F("Move up/down %", inp("passport-y", "range", "", 0, ' min="-40" max="40"'))) +
+  row(btn("passport-single", "⬇ Download single photo", true), btn("passport-sheet", "⬇ Download sheet (8 copies)")) +
+  '<div class="preview-wrap" id="passport-preview"></div>',
+  function () {
+    var file = null;
+    function drawPhoto(ctx, x, y, w, h, img) {
+      var zoom = (parseInt(v("passport-zoom"), 10) || 100) / 100;
+      var yShift = (parseInt(v("passport-y"), 10) || 0) / 100;
+      var scale = Math.max(w / img.naturalWidth, h / img.naturalHeight) * zoom;
+      var dw = img.naturalWidth * scale, dh = img.naturalHeight * scale;
+      ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(x, y, w, h);
+      ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2 + yShift * h, dw, dh);
+      ctx.restore();
+    }
+    function render(previewOnly) {
+      if (!file) return Promise.reject(new Error("Choose your photo first."));
+      return loadImage(file).then(function (r) {
+        var canvas = document.createElement("canvas");
+        canvas.width = 413; canvas.height = 531;
+        drawPhoto(canvas.getContext("2d"), 0, 0, 413, 531, r.img);
+        URL.revokeObjectURL(r.url);
+        if (previewOnly) {
+          setHTML("passport-preview", '<img alt="Passport photo preview" style="max-width:220px" src="' + canvas.toDataURL("image/jpeg", 0.92) + '">');
+        }
+        return canvas;
+      });
+    }
+    wireDrop2("passport", function (files) {
+      file = files.filter(function (x) { return /^image\//.test(x.type); })[0];
+      if (!file) { status("passport", "err", "Please choose an image file."); return; }
+      render(true).then(function () {
+        status("passport", "info", "Adjust zoom and position, then download the single photo or the printable sheet.");
+      }).catch(function (e) { err("passport", e); });
+    });
+    ["passport-zoom", "passport-y"].forEach(function (id) {
+      on(id, "input", function () { if (file) render(true).catch(function () {}); });
+    });
+    on("passport-single", "click", function () {
+      render(false).then(function (canvas) {
+        canvas.toBlob(function (blob) {
+          download(blob, "tech-ashkira-passport-photo.jpg");
+          status("passport", "ok", "✅ Passport photo downloaded (413×531px, 35×45mm at 300dpi).");
+        }, "image/jpeg", 0.95);
+      }).catch(function (e) { err("passport", e); });
+    });
+    on("passport-sheet", "click", function () {
+      if (!file) { status("passport", "err", "Choose your photo first."); return; }
+      loadImage(file).then(function (r) {
+        var canvas = document.createElement("canvas");
+        canvas.width = 1800; canvas.height = 1200;
+        var ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, 1800, 1200);
+        for (var i = 0; i < 8; i++) {
+          var x = 60 + (i % 4) * 435, y = 40 + Math.floor(i / 4) * 570;
+          drawPhoto(ctx, x, y, 413, 531, r.img);
+          ctx.strokeStyle = "#cccccc"; ctx.strokeRect(x, y, 413, 531);
+        }
+        URL.revokeObjectURL(r.url);
+        canvas.toBlob(function (blob) {
+          download(blob, "tech-ashkira-passport-sheet.jpg");
+          status("passport", "ok", "✅ Sheet downloaded — print at 4×6 inch size and cut along the lines.");
+        }, "image/jpeg", 0.95);
+      }).catch(function (e) { err("passport", e); });
+    });
+  });
+
+/* QR generator + scanner */
+defPanel("qrgen", "🔳 QR Code Generator", "Create a QR code for a link, text, phone number or UPI ID. Download as PNG.",
+  F("Text or link", area("qrgen-in", "https://youtube.com/@tech-ashkira", 3), true) +
+  row(F("Size (px)", sel("qrgen-size", ["256", "512", "1024"], "512")),
+      btn("qrgen-go", "Generate QR code", true), btn("qrgen-download", "⬇ Download PNG")) +
+  '<div class="preview-wrap"><canvas class="preview" id="qrgen-canvas" width="512" height="512" aria-label="Generated QR code"></canvas></div>',
+  function () {
+    function go() {
+      var text = v("qrgen-in").trim();
+      if (!text) { status("qrgen", "err", "Type a link or text first."); return; }
+      if (typeof qrcode === "undefined") { status("qrgen", "err", "QR library could not load — check your connection and refresh."); return; }
+      try {
+        var qr = qrcode(0, "M");
+        qr.addData(text); qr.make();
+        var count = qr.getModuleCount(), size = parseInt(v("qrgen-size"), 10) || 512;
+        var canvas = document.getElementById("qrgen-canvas");
+        canvas.width = size; canvas.height = size;
+        var ctx = canvas.getContext("2d"), cell = size / (count + 8);
+        ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, size, size);
+        ctx.fillStyle = "#141a33";
+        for (var r = 0; r < count; r++) for (var c = 0; c < count; c++) {
+          if (qr.isDark(r, c)) ctx.fillRect((c + 4) * cell, (r + 4) * cell, Math.ceil(cell), Math.ceil(cell));
+        }
+        status("qrgen", "ok", "✅ QR code ready — test it with your phone camera before printing.");
+      } catch (e) { err("qrgen", new Error("Text is too long for one QR code. Shorten it and try again.")); }
+    }
+    on("qrgen-go", "click", go);
+    on("qrgen-download", "click", function () {
+      document.getElementById("qrgen-canvas").toBlob(function (blob) {
+        if (blob) download(blob, "tech-ashkira-qr.png");
+      }, "image/png");
+    });
+    document.getElementById("qrgen-in").value = "https://youtube.com/@tech-ashkira";
+    go();
+  });
+defPanel("qrscan", "📷 QR Code Scanner", "Scan with your camera, or upload a photo/screenshot containing a QR code. Decoding happens on your device.",
+  dropZone("qrscan", "🔳", "Drag & drop a QR image here", "screenshot or photo containing a QR code", "image/*", false) +
+  row(btn("qrscan-camera", "📷 Scan with camera", true), btn("qrscan-stop", "Stop camera")) +
+  '<div class="preview-wrap"><video id="qrscan-video" playsinline muted style="max-width:100%;border-radius:14px;display:none"></video></div>' +
+  '<div class="out" id="out-qrscan"></div>',
+  function () {
+    var stream = null, raf = null;
+    function showResult(text) {
+      var isUrl = /^https?:\/\//i.test(text);
+      out("qrscan", "<b>QR content:</b><br>" + C.esc(text) +
+        (isUrl ? '<br><a class="btn btn-primary" style="margin-top:10px" href="' + C.esc(text) + '" target="_blank" rel="noopener">Open link ↗</a>' : "") +
+        ' <button type="button" class="btn btn-ghost" id="qrscan-copy" style="margin-top:10px">📋 Copy</button>');
+      on("qrscan-copy", "click", function () { copyText(text, this); });
+      status("qrscan", "ok", "✅ QR code decoded on your device.");
+    }
+    function decodeCanvas(canvas) {
+      if (typeof jsQR === "undefined") throw new Error("QR decoder could not load — check your connection and refresh.");
+      var ctx = canvas.getContext("2d");
+      var data = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      var result = jsQR(data.data, data.width, data.height);
+      return result ? result.data : null;
+    }
+    wireDrop2("qrscan", function (files) {
+      var f = files.filter(function (x) { return /^image\//.test(x.type); })[0];
+      if (!f) { status("qrscan", "err", "Please choose an image containing a QR code."); return; }
+      loadImage(f).then(function (r) {
+        var canvas = document.createElement("canvas");
+        var scale = Math.min(1, 1600 / Math.max(r.img.naturalWidth, r.img.naturalHeight));
+        canvas.width = Math.round(r.img.naturalWidth * scale);
+        canvas.height = Math.round(r.img.naturalHeight * scale);
+        canvas.getContext("2d").drawImage(r.img, 0, 0, canvas.width, canvas.height);
+        URL.revokeObjectURL(r.url);
+        var text = decodeCanvas(canvas);
+        if (text) showResult(text);
+        else status("qrscan", "err", "No QR code found in that image. Try a clearer, closer photo.");
+      }).catch(function (e) { err("qrscan", e); });
+    });
+    function stopCamera() {
+      if (raf) cancelAnimationFrame(raf);
+      if (stream) stream.getTracks().forEach(function (t) { t.stop(); });
+      stream = null;
+      var video = document.getElementById("qrscan-video");
+      video.style.display = "none"; video.srcObject = null;
+    }
+    on("qrscan-stop", "click", stopCamera);
+    on("qrscan-camera", "click", function () {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        status("qrscan", "err", "Camera is not available in this browser — upload a QR image instead.");
+        return;
+      }
+      navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } }).then(function (s) {
+        stream = s;
+        var video = document.getElementById("qrscan-video");
+        video.srcObject = s; video.style.display = "block";
+        return video.play();
+      }).then(function () {
+        status("qrscan", "info", "Point the camera at a QR code…");
+        var canvas = document.createElement("canvas");
+        (function scan() {
+          var video = document.getElementById("qrscan-video");
+          if (!stream) return;
+          if (video.readyState === video.HAVE_ENOUGH_DATA) {
+            canvas.width = video.videoWidth; canvas.height = video.videoHeight;
+            canvas.getContext("2d").drawImage(video, 0, 0);
+            try {
+              var text = decodeCanvas(canvas);
+              if (text) { stopCamera(); showResult(text); return; }
+            } catch (e) { stopCamera(); err("qrscan", e); return; }
+          }
+          raf = requestAnimationFrame(scan);
+        })();
+      }).catch(function () {
+        status("qrscan", "err", "Camera permission was denied — upload a QR image instead.");
+      });
+    });
+  });
+
+/* OCR */
+defPanel("ocr", "🔎 Image to Text (OCR)",
+  "Extract text from a photo or screenshot. First use downloads the OCR engine + language data (a few MB); the image itself never leaves your device. Clear, straight, high-contrast text works best.",
+  dropZone("ocr", "🔎", "Drag & drop an image here", "photo or screenshot with text", "image/*", false) +
+  row(F("Language", sel("ocr-lang", [["eng", "English"], ["tam", "Tamil"], ["hin", "Hindi"], ["eng+tam", "English + Tamil"]], "eng")),
+      btn("ocr-go", "Extract text", true), btn("ocr-copy", "📋 Copy text"), btn("ocr-download", "⬇ Download .txt")) +
+  F("Extracted text", area("ocr-out", "Text appears here…", 9), true),
+  function () {
+    var file = null;
+    wireDrop2("ocr", function (files) {
+      file = files.filter(function (x) { return /^image\//.test(x.type); })[0];
+      if (!file) { status("ocr", "err", "Please choose an image file."); return; }
+      status("ocr", "info", "Selected " + file.name + " (" + fmtBytes(file.size) + "). Tap Extract text.");
+    });
+    function loadTesseract() {
+      if (window.Tesseract) return Promise.resolve();
+      return new Promise(function (resolve, reject) {
+        var s = document.createElement("script");
+        s.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js";
+        s.onload = resolve;
+        s.onerror = function () { reject(new Error("OCR engine could not load — check your connection.")); };
+        document.head.appendChild(s);
+      });
+    }
+    on("ocr-go", "click", function () {
+      if (!file) { status("ocr", "err", "Choose an image first."); return; }
+      var btnEl = this; btnEl.disabled = true; btnEl.textContent = "Reading…";
+      status("ocr", "info", "Loading OCR engine (first time only)…");
+      loadTesseract().then(function () {
+        return Tesseract.recognize(file, v("ocr-lang"), {
+          logger: function (m) {
+            if (m.status === "recognizing text") {
+              status("ocr", "info", "Reading text… " + Math.round(m.progress * 100) + "%");
+            }
+          }
+        });
+      }).then(function (result) {
+        var text = (result.data.text || "").trim();
+        document.getElementById("ocr-out").value = text;
+        status("ocr", text ? "ok" : "err",
+          text ? "✅ Text extracted on your device. Check names and numbers before using it."
+               : "No readable text found. Try a clearer, straighter photo.");
+      }).catch(function (e) { err("ocr", e); })
+      .then(function () { btnEl.disabled = false; btnEl.textContent = "Extract text"; });
+    });
+    on("ocr-copy", "click", function () { copyText(v("ocr-out"), this); });
+    on("ocr-download", "click", function () { downloadText(v("ocr-out"), "tech-ashkira-ocr.txt"); });
+  });
+
+/* Text to speech / speech to text */
+defPanel("tts", "🔊 Text to Speech", "Listen to any text read aloud by your device's voice. Works offline on most phones.",
+  F("Text to read", area("tts-in", "Welcome to Tech Ashkira Tools. Learn one Java tip every day.", 5), true) +
+  row(F("Voice language", sel("tts-lang", [["en-IN", "English (India)"], ["en-US", "English (US)"],
+      ["ta-IN", "Tamil"], ["hi-IN", "Hindi"]], "en-IN")),
+      F("Speed", sel("tts-rate", [["0.75", "Slow"], ["1", "Normal"], ["1.25", "Fast"]], "1"))) +
+  row(btn("tts-speak", "🔊 Speak", true), btn("tts-stop", "⏹ Stop")),
+  function () {
+    document.getElementById("tts-in").value = "Welcome to Tech Ashkira Tools. Learn one Java tip every day.";
+    on("tts-speak", "click", function () {
+      if (!window.speechSynthesis) { status("tts", "err", "Text to speech is not supported in this browser."); return; }
+      var text = v("tts-in").trim();
+      if (!text) { status("tts", "err", "Type some text first."); return; }
+      speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = v("tts-lang"); u.rate = parseFloat(v("tts-rate")) || 1;
+      var voice = speechSynthesis.getVoices().filter(function (x) { return x.lang === u.lang; })[0];
+      if (voice) u.voice = voice;
+      u.onend = function () { status("tts", "ok", "✅ Finished reading."); };
+      speechSynthesis.speak(u);
+      status("tts", "info", "Reading aloud…");
+    });
+    on("tts-stop", "click", function () { if (window.speechSynthesis) speechSynthesis.cancel(); clearStatus("tts"); });
+  });
+defPanel("stt", "🎙️ Speech to Text",
+  "Dictate using your microphone. Note: this uses your browser's speech service (best in Chrome) and may need internet; audio handling follows your browser's privacy policy.",
+  row(F("Language", sel("stt-lang", [["en-IN", "English (India)"], ["en-US", "English (US)"],
+      ["ta-IN", "Tamil"], ["hi-IN", "Hindi"]], "en-IN"))) +
+  row(btn("stt-start", "🎙️ Start listening", true), btn("stt-stop", "⏹ Stop"),
+      btn("stt-copy", "📋 Copy text"), btn("stt-download", "⬇ Download .txt")) +
+  F("Your words", area("stt-out", "Tap Start listening and speak…", 7), true),
+  function () {
+    var recognition = null;
+    on("stt-start", "click", function () {
+      var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        status("stt", "err", "Speech to text is not supported in this browser. Try Chrome on Android or desktop.");
+        return;
+      }
+      recognition = new SR();
+      recognition.lang = v("stt-lang");
+      recognition.interimResults = true;
+      recognition.continuous = true;
+      var base = v("stt-out");
+      recognition.onresult = function (e) {
+        var finalText = "", interim = "";
+        for (var i = 0; i < e.results.length; i++) {
+          if (e.results[i].isFinal) finalText += e.results[i][0].transcript + " ";
+          else interim += e.results[i][0].transcript;
+        }
+        document.getElementById("stt-out").value = (base + finalText + interim).trim();
+      };
+      recognition.onerror = function (e) {
+        status("stt", "err", e.error === "not-allowed"
+          ? "Microphone permission was denied. Allow mic access and try again."
+          : "Speech recognition stopped: " + e.error);
+      };
+      recognition.onend = function () { status("stt", "info", "Listening stopped. Tap Start to continue."); };
+      recognition.start();
+      status("stt", "info", "🎙️ Listening… speak now.");
+    });
+    on("stt-stop", "click", function () { if (recognition) recognition.stop(); });
+    on("stt-copy", "click", function () { copyText(v("stt-out"), this); });
+    on("stt-download", "click", function () { downloadText(v("stt-out"), "tech-ashkira-speech.txt"); });
+  });
+
+/* YouTube thumbnail */
+defPanel("thumbnail", "▶️ YouTube Thumbnail Getter",
+  "Paste any YouTube video link to view and download its thumbnail images in all sizes. Only use thumbnails you have rights to (e.g. your own videos).",
+  F("YouTube video link", inp("thumbnail-in", "text", "https://www.youtube.com/watch?v=…"), true) +
+  row(btn("thumbnail-go", "Get thumbnails", true)) +
+  '<div class="thumb-grid" id="thumbnail-grid"></div>',
+  function () {
+    on("thumbnail-go", "click", function () {
+      var id = C.youtubeId(v("thumbnail-in"));
+      if (!id) { status("thumbnail", "err", "That does not look like a YouTube video link. Paste a watch, shorts or youtu.be link."); return; }
+      var sizes = [["maxresdefault", "HD 1280×720"], ["sddefault", "SD 640×480"],
+        ["hqdefault", "HQ 480×360"], ["mqdefault", "MQ 320×180"]];
+      setHTML("thumbnail-grid", sizes.map(function (s) {
+        var url = "https://i.ytimg.com/vi/" + id + "/" + s[0] + ".jpg";
+        return '<figure><img alt="YouTube thumbnail ' + s[1] + '" src="' + url + '" loading="lazy">' +
+          "<figcaption>" + s[1] + '</figcaption><a class="btn btn-primary" href="' + url +
+          '" target="_blank" rel="noopener">Open / save ↗</a></figure>';
+      }).join(""));
+      status("thumbnail", "ok", "✅ Thumbnails for video " + id + ". HD may not exist for older/low-resolution videos — use HQ then.");
+    });
+  });
+
+/* ---------- Resume & cover letter ---------- */
+defPanel("resume", "📄 Resume Builder",
+  "Fill your details, preview a clean resume, then download it as an HTML file you can open and print to PDF. Your details never leave this tab.",
+  row(F("Full name", inp("resume-name", "text", "e.g. Rukash D G")),
+      F("Job title", inp("resume-role", "text", "e.g. Software Engineer"))) +
+  row(F("Email", inp("resume-email", "email", "you@example.com")),
+      F("Phone", inp("resume-phone", "tel", "+91 …")),
+      F("City / LinkedIn / GitHub", inp("resume-links", "text", "Chennai · github.com/you"))) +
+  F("Summary (2–3 lines)", area("resume-summary", "Software engineer with 4+ years in Java, Spring Boot and microservices…", 3), true) +
+  F("Skills (comma separated)", area("resume-skills", "Java, Spring Boot, Microservices, Kubernetes, MySQL, Kafka", 2), true) +
+  F("Experience (one role per line: Title — Company — Years — key work)", area("resume-exp",
+    "Specialist, Software Engineering — Volante Technologies — 2025–present — Payments microservices\nSoftware Engineer — Volante Technologies — 2022–2025 — ISO 20022 services", 4), true) +
+  F("Education", area("resume-edu", "M.E. Computer Software Engineering — Roever Engineering College (2023–2025)", 2), true) +
+  row(btn("resume-go", "Preview resume", true), btn("resume-download", "⬇ Download resume (.html)"),
+      btn("resume-copy", "📋 Copy as text")) +
+  '<div id="resume-preview"></div>',
+  function () {
+    function data() {
+      return { name: v("resume-name"), role: v("resume-role"), email: v("resume-email"),
+        phone: v("resume-phone"), links: v("resume-links"), summary: v("resume-summary"),
+        skills: v("resume-skills"), exp: v("resume-exp"), edu: v("resume-edu") };
+    }
+    function previewHtml(d) {
+      var contact = [d.email, d.phone, d.links].filter(Boolean).join(" · ");
+      return '<div class="resume-preview"><h3>' + C.esc(d.name || "Your Name") + "</h3>" +
+        "<p><b>" + C.esc(d.role || "Your Job Title") + "</b></p>" +
+        (contact ? "<p>" + C.esc(contact) + "</p>" : "") +
+        (d.summary ? "<h4>Summary</h4><p>" + C.esc(d.summary) + "</p>" : "") +
+        (d.skills ? "<h4>Skills</h4><p>" + C.esc(d.skills) + "</p>" : "") +
+        (d.exp ? "<h4>Experience</h4>" + d.exp.split("\n").filter(Boolean).map(function (l) {
+          return "<p>• " + C.esc(l) + "</p>"; }).join("") : "") +
+        (d.edu ? "<h4>Education</h4>" + d.edu.split("\n").filter(Boolean).map(function (l) {
+          return "<p>• " + C.esc(l) + "</p>"; }).join("") : "") + "</div>";
+    }
+    function go() {
+      if (!v("resume-name").trim()) { status("resume", "err", "Enter your name first."); return; }
+      setHTML("resume-preview", previewHtml(data()));
+      status("resume", "ok", "✅ Preview ready. Download the HTML file, open it in a browser and print → Save as PDF.");
+    }
+    on("resume-go", "click", go);
+    on("resume-download", "click", function () {
+      var d = data();
+      if (!d.name.trim()) { status("resume", "err", "Enter your name first."); return; }
+      var doc = "<!doctype html><html><head><meta charset='utf-8'><title>" + C.esc(d.name) +
+        " — Resume</title><style>body{font-family:Arial,sans-serif;max-width:760px;margin:40px auto;padding:0 24px;color:#1a1a2e}" +
+        "h3{font-size:28px;margin:0}h4{color:#6d28d9;text-transform:uppercase;letter-spacing:.07em;margin:20px 0 4px}" +
+        "p{margin:4px 0;line-height:1.5}</style></head><body>" + previewHtml(d).replace('class="resume-preview"', "") +
+        "</body></html>";
+      downloadText(doc, "resume-" + d.name.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".html", "text/html");
+      status("resume", "ok", "✅ Resume downloaded. Open it and print → Save as PDF to share.");
+    });
+    on("resume-copy", "click", function () {
+      var d = data();
+      copyText([d.name, d.role, [d.email, d.phone, d.links].filter(Boolean).join(" · "), "",
+        "SUMMARY", d.summary, "", "SKILLS", d.skills, "", "EXPERIENCE", d.exp, "", "EDUCATION", d.edu].join("\n"), this);
+    });
+  });
+defPanel("cover", "✉️ Cover Letter Generator", "Answer a few questions and get a professional cover letter you can edit before sending.",
+  row(F("Your name", inp("cover-name", "text", "e.g. Rukash D G")),
+      F("Job title applying for", inp("cover-role", "text", "e.g. Java Backend Developer")),
+      F("Company", inp("cover-company", "text", "e.g. FinEdge Technologies"))) +
+  row(F("Your experience", inp("cover-exp", "text", "e.g. 4 years in Java & Spring Boot")),
+      F("Top skill / achievement", inp("cover-skill", "text", "e.g. built payment microservices on Kubernetes"))) +
+  row(btn("cover-go", "Generate cover letter", true), btn("cover-copy", "📋 Copy letter"),
+      btn("cover-download", "⬇ Download .txt")) +
+  F("Your cover letter (edit freely)", area("cover-out", "Your letter appears here…", 12), true),
+  function () {
+    on("cover-go", "click", function () {
+      var name = v("cover-name").trim(), role = v("cover-role").trim(), company = v("cover-company").trim();
+      if (!name || !role || !company) { status("cover", "err", "Fill your name, the job title and the company."); return; }
+      var today = new Date().toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
+      var letter = today + "\n\nDear Hiring Team at " + company + ",\n\n" +
+        "I am writing to apply for the " + role + " position at " + company + ". " +
+        (v("cover-exp").trim() ? "I bring " + v("cover-exp").trim() + ", and I am excited by the opportunity to contribute to your team.\n\n" : "") +
+        (v("cover-skill").trim() ? "In my recent work, I " + v("cover-skill").trim() +
+          ". I focus on writing clean, tested code and delivering reliable systems that users can trust.\n\n" : "") +
+        "I would welcome the chance to discuss how my skills fit your requirements. " +
+        "Thank you for your time and consideration.\n\nSincerely,\n" + name;
+      document.getElementById("cover-out").value = letter;
+      status("cover", "ok", "✅ Letter ready — personalise one line about " + company + " before sending.");
+    });
+    on("cover-copy", "click", function () { copyText(v("cover-out"), this); });
+    on("cover-download", "click", function () { downloadText(v("cover-out"), "tech-ashkira-cover-letter.txt"); });
+  });
+
+/* ---------- Java interview questions ---------- */
+var JAVA_QA = [
+  ["What is the difference between JDK, JRE and JVM?", "JVM runs bytecode. JRE = JVM + libraries needed to run Java programs. JDK = JRE + compiler and dev tools (javac, jar). Developers install the JDK; end users only needed the JRE."],
+  ["Why is Java platform independent?", "Java source compiles to bytecode (.class), not machine code. Any OS with a JVM can run that bytecode — 'write once, run anywhere'."],
+  ["String vs StringBuilder vs StringBuffer?", "String is immutable — every change creates a new object. StringBuilder is mutable and fast but not thread-safe. StringBuffer is mutable and synchronized (thread-safe) but slower. Use StringBuilder in single-threaded loops."],
+  ["== vs .equals() in Java?", "== compares references (same object in memory) for objects, and values for primitives. .equals() compares content. Always use .equals() for Strings and objects."],
+  ["What are the four OOP pillars?", "Encapsulation (hide data, expose methods), Inheritance (reuse via extends), Polymorphism (one interface, many forms — overloading/overriding), Abstraction (hide complexity via abstract classes/interfaces)."],
+  ["Abstract class vs interface?", "Abstract class can have state, constructors and concrete methods; a class extends only one. Interface defines a contract; a class can implement many. Since Java 8 interfaces can have default/static methods."],
+  ["ArrayList vs LinkedList?", "ArrayList: fast random access O(1), slow insert/delete in middle. LinkedList: fast insert/delete at ends, slow access O(n). Most real code uses ArrayList."],
+  ["HashMap — how does it work internally?", "Keys are hashed to a bucket index. Collisions form a linked list in the bucket; long lists (8+) convert to a red-black tree (Java 8+). Average get/put is O(1). Keys must implement hashCode() and equals() consistently."],
+  ["What is the difference between HashMap and ConcurrentHashMap?", "HashMap is not thread-safe. ConcurrentHashMap allows concurrent reads/writes with fine-grained locking (CAS + synchronized per bucket in Java 8+), so it scales better than Hashtable."],
+  ["Checked vs unchecked exceptions?", "Checked exceptions (IOException) must be handled or declared — compiler enforces it. Unchecked (RuntimeException like NullPointerException) are programming errors, not enforced. Errors (OutOfMemoryError) are serious JVM problems."],
+  ["What is a thread? Runnable vs Callable?", "A thread is a unit of execution. Runnable.run() returns nothing and can't throw checked exceptions. Callable.call() returns a value and can throw — used with ExecutorService and Future."],
+  ["synchronized vs volatile?", "volatile guarantees visibility — reads see the latest write — but not atomicity. synchronized guarantees both visibility and atomicity (mutual exclusion). Use volatile for simple flags, synchronized/locks for compound actions."],
+  ["What are Java Streams? map vs flatMap?", "Streams process collections declaratively (filter, map, reduce). map transforms each element 1-to-1. flatMap transforms each element into a stream and flattens them — e.g. list of lists to one list."],
+  ["What is dependency injection in Spring?", "Instead of a class creating its dependencies with new, Spring creates and injects them (constructor injection is preferred). This makes code loosely coupled and easy to test with mocks."],
+  ["@Component vs @Service vs @Repository vs @Controller?", "All are Spring beans. @Service = business logic, @Repository = data access (adds exception translation), @Controller/@RestController = web layer. @Component is the generic one."],
+  ["What does @SpringBootApplication do?", "It combines @Configuration, @EnableAutoConfiguration and @ComponentScan. Auto-configuration sets up beans based on classpath dependencies — e.g. embedded Tomcat for spring-boot-starter-web."],
+  ["REST API: PUT vs PATCH?", "PUT replaces the whole resource (send the full object) and is idempotent. PATCH updates only the fields sent. POST creates, GET reads, DELETE removes."],
+  ["How do you handle exceptions in Spring Boot APIs?", "Use @RestControllerAdvice with @ExceptionHandler methods to return consistent error responses (status, message, timestamp) instead of stack traces. Map domain exceptions to proper HTTP codes: 404 not found, 409 conflict, 400 validation."],
+  ["What is a microservice? One advantage, one challenge?", "A small, independently deployable service owning one business capability and its data. Advantage: teams deploy/scale independently. Challenge: distributed problems — network failures, data consistency, tracing across services."],
+  ["Kafka: producer, consumer, topic, partition?", "Producers publish messages to topics. Topics split into partitions for parallelism and ordering per partition. Consumers read in consumer groups; each partition is read by one consumer in the group. Offsets track progress."],
+  ["Kubernetes: Pod vs Deployment vs Service?", "Pod = smallest unit, runs containers. Deployment manages replicas and rolling updates of Pods. Service gives a stable network endpoint/load balancing to reach Pods."],
+  ["Two Sum — best approach?", "Use a HashMap: for each number x, check if (target − x) was already seen. One pass, O(n) time, O(n) space — beats the O(n²) double loop. (Day 2 of the Tech Ashkira GitHub journey!)"]
+];
+defPanel("javaqa", "☕ Java Interview Questions",
+  "Core Java, Spring Boot, microservices, Kafka and Kubernetes — tap a question to reveal the answer. Search to filter.",
+  F("Search questions", inp("javaqa-search", "search", "e.g. HashMap, Spring, thread…"), true) +
+  '<div class="qa-list" id="javaqa-list"></div>',
+  function () {
+    function render(filter) {
+      var q = (filter || "").toLowerCase();
+      var items = JAVA_QA.filter(function (item) {
+        return !q || (item[0] + " " + item[1]).toLowerCase().indexOf(q) !== -1;
+      });
+      setHTML("javaqa-list", items.length ? items.map(function (item) {
+        return "<details><summary>" + C.esc(item[0]) + "</summary><p>" + C.esc(item[1]) + "</p></details>";
+      }).join("") : '<p style="color:var(--muted)">No matching questions. Try “HashMap” or “Spring”.</p>');
+    }
+    on("javaqa-search", "input", function () { render(this.value); });
+    render("");
+  });
+
+/* ---------- Tech Ashkira Stocks ---------- */
+defPanel("stocks", "📊 Tech Ashkira Stocks",
+  "Nifty 50, Sensex and Bank Nifty tracker, IPO notebook, daily market diary and your watchlist — in one user-friendly place.",
+  '<div class="disclaimer">⚠️ <b>Education only — not investment advice.</b> This static page has no live market feed connected, ' +
+  "so it shows <b>no prices rather than fake prices</b>. Record the day's official close from NSE/BSE below to build your own history, " +
+  "and always verify IPO details (dates, price band, GMP) from the official exchange / registrar before applying. " +
+  "Markets carry risk — never invest based on tips or guaranteed-profit claims.</div>" +
+  '<div class="stock-grid">' +
+  [["Nifty 50", "NSE · 50 large-cap companies"], ["Sensex", "BSE · 30 blue-chip companies"],
+   ["Bank Nifty", "NSE · banking sector index"]].map(function (s) {
+    return '<div class="stock-card"><h4>' + s[0] + '</h4><div class="idx-val" data-stock-latest="' + s[0] +
+      '">No entry yet</div><small>' + s[1] + " · add today's close below</small></div>";
+  }).join("") + "</div>" +
+
+  "<h3 style='margin:26px 0 4px'>🗓️ Daily index history</h3>" +
+  '<p class="sub">Add each day\'s closing value — your history table and chart build up here. Download CSV to keep it permanently (this tab only stores the session).</p>' +
+  row(F("Date", inp("stocks-date", "date", "", "")),
+      F("Index", sel("stocks-index", ["Nifty 50", "Sensex", "Bank Nifty"], "Nifty 50")),
+      F("Closing value", inp("stocks-close", "number", "e.g. 26123.45", "", ' step="any"')),
+      F("Day change % (optional)", inp("stocks-change", "number", "e.g. 0.42", "", ' step="any"'))) +
+  row(btn("stocks-add", "Add to history", true), btn("stocks-csv", "⬇ Download history CSV")) +
+  '<div class="preview-wrap"><canvas class="preview" id="stocks-chart" width="900" height="320" style="width:100%" aria-label="Index history chart"></canvas></div>' +
+  '<div class="table-wrap" id="stocks-table"></div>' +
+
+  "<h3 style='margin:26px 0 4px'>⭐ My watchlist</h3>" +
+  '<p class="sub">Stocks you are learning about. Add the symbol and why you are watching it — no buy/sell tips, just your own notes.</p>' +
+  row(F("Symbol / company", inp("stocks-symbol", "text", "e.g. RELIANCE")),
+      F("Why watching? (your note)", inp("stocks-note", "text", "e.g. studying results & debt"))) +
+  row(btn("stocks-watch-add", "Add to watchlist", true)) +
+  '<div class="table-wrap" id="stocks-watchlist"></div>' +
+
+  "<h3 style='margin:26px 0 4px'>🆕 IPO tracker</h3>" +
+  '<p class="sub">Note IPOs you are studying. Always confirm dates, price band and lot size from NSE/BSE before applying — details change.</p>' +
+  row(F("IPO name", inp("ipo-name", "text", "e.g. Example Ltd")),
+      F("Open date", inp("ipo-open", "date", "", "")),
+      F("Close date", inp("ipo-close", "date", "", "")),
+      F("Price band (₹)", inp("ipo-band", "text", "e.g. 100–105")),
+      F("Status", sel("ipo-status", ["Studying", "Applied", "Allotted", "Not allotted", "Listed", "Skipped"], "Studying"))) +
+  row(btn("ipo-add", "Add IPO", true)) +
+  '<div class="table-wrap" id="ipo-table"></div>' +
+
+  "<h3 style='margin:26px 0 4px'>📰 Daily market diary</h3>" +
+  '<p class="sub">One simple summary per day, in your own words: what moved the market, and what you learned.</p>' +
+  F("Today's market note", area("stocks-diary-in", "e.g. Nifty closed higher; banks led gains. Learned: FII buying supports index…", 4), true) +
+  row(btn("stocks-diary-add", "Save today's note", true), btn("stocks-diary-download", "⬇ Download diary")) +
+  '<div id="stocks-diary-list"></div>' +
+
+  '<div class="tip-cta"><a class="btn btn-yt" href="https://youtube.com/@tech-ashkira" target="_blank" rel="noopener">▶ Tech Ashkira on YouTube</a></div>' +
+  '<p class="session-note">Stocks section data lives only in this browser tab session — download the CSV/diary to keep your history. ' +
+  "A live delayed feed will be connected in a future upgrade; until then, no number here is presented as a live price.</p>",
+  function () {
+    var history = [], watchlist = [], ipos = [], diary = [];
+    var today = new Date(), pad = function (n) { return ("0" + n).slice(-2); };
+    document.getElementById("stocks-date").value =
+      today.getFullYear() + "-" + pad(today.getMonth() + 1) + "-" + pad(today.getDate());
+
+    function renderHistory() {
+      var sorted = history.slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+      ["Nifty 50", "Sensex", "Bank Nifty"].forEach(function (idx) {
+        var rows = sorted.filter(function (r) { return r.index === idx; });
+        var el = document.querySelector('[data-stock-latest="' + idx + '"]');
+        if (el) el.textContent = rows.length
+          ? rows[rows.length - 1].close.toLocaleString("en-IN") + " · " + rows[rows.length - 1].date
+          : "No entry yet";
+      });
+      setHTML("stocks-table", sorted.length
+        ? '<table class="ta-table"><thead><tr><th>Date</th><th>Index</th><th>Close</th><th>Change %</th><th></th></tr></thead><tbody>' +
+          sorted.slice().reverse().map(function (r) {
+            var i = history.indexOf(r);
+            return "<tr><td>" + C.esc(r.date) + "</td><td>" + C.esc(r.index) + "</td><td>" +
+              r.close.toLocaleString("en-IN") + "</td><td>" + (r.change == null ? "—" : r.change + "%") +
+              '</td><td><button type="button" class="icon-btn" data-del-history="' + i + '" aria-label="Delete entry">✕</button></td></tr>';
+          }).join("") + "</tbody></table>"
+        : '<p class="session-note">No history yet — add today\'s Nifty / Sensex / Bank Nifty close above.</p>');
+      $$("#stocks-table [data-del-history]").forEach(function (b) {
+        b.addEventListener("click", function () { history.splice(+b.dataset.delHistory, 1); renderHistory(); });
+      });
+      drawChart(sorted);
+    }
+    function drawChart(sorted) {
+      var canvas = document.getElementById("stocks-chart");
+      var ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--surface") || "#fff";
+      var idx = v("stocks-index");
+      var rows = sorted.filter(function (r) { return r.index === idx; });
+      ctx.fillStyle = "#5b6485"; ctx.font = "600 22px sans-serif";
+      if (rows.length < 2) {
+        ctx.fillText(rows.length ? "Add one more " + idx + " entry to see the trend line."
+                                 : "Your " + idx + " history chart will appear here.", 30, 60);
+        return;
+      }
+      var vals = rows.map(function (r) { return r.close; });
+      var min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
+      if (min === max) { min -= 1; max += 1; }
+      var padX = 70, padY = 40, W = canvas.width - padX * 2, H = canvas.height - padY * 2;
+      ctx.strokeStyle = "#dde2f5"; ctx.lineWidth = 1;
+      for (var g = 0; g <= 4; g++) {
+        var gy = padY + H * g / 4;
+        ctx.beginPath(); ctx.moveTo(padX, gy); ctx.lineTo(padX + W, gy); ctx.stroke();
+        ctx.fillStyle = "#5b6485"; ctx.font = "16px sans-serif";
+        ctx.fillText(Math.round(max - (max - min) * g / 4).toLocaleString("en-IN"), 4, gy + 5);
+      }
+      ctx.strokeStyle = "#0d9488"; ctx.lineWidth = 3; ctx.beginPath();
+      rows.forEach(function (r, i) {
+        var x = padX + W * i / (rows.length - 1);
+        var y = padY + H * (1 - (r.close - min) / (max - min));
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+      ctx.fillStyle = "#0d9488";
+      rows.forEach(function (r, i) {
+        var x = padX + W * i / (rows.length - 1);
+        var y = padY + H * (1 - (r.close - min) / (max - min));
+        ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2); ctx.fill();
+      });
+      ctx.fillStyle = "#141a33"; ctx.font = "700 20px sans-serif";
+      ctx.fillText(idx + " closing history (" + rows.length + " days)", padX, 26);
+    }
+    on("stocks-index", "change", renderHistory);
+    on("stocks-add", "click", function () {
+      var date = v("stocks-date"), close = parseFloat(v("stocks-close"));
+      var change = v("stocks-change") === "" ? null : parseFloat(v("stocks-change"));
+      if (!date || !isFinite(close) || close <= 0) {
+        status("stocks", "err", "Enter the date and the official closing value.");
+        return;
+      }
+      history = history.filter(function (r) { return !(r.date === date && r.index === v("stocks-index")); });
+      history.push({ date: date, index: v("stocks-index"), close: close, change: change });
+      document.getElementById("stocks-close").value = "";
+      document.getElementById("stocks-change").value = "";
+      renderHistory();
+      status("stocks", "ok", "✅ " + v("stocks-index") + " close for " + date + " saved to your history (this session).");
+    });
+    on("stocks-csv", "click", function () {
+      if (!history.length) { status("stocks", "err", "Add at least one history entry first."); return; }
+      var csv = "date,index,close,change_percent\n" + history.slice()
+        .sort(function (a, b) { return a.date < b.date ? -1 : 1; })
+        .map(function (r) { return [r.date, r.index, r.close, r.change == null ? "" : r.change].join(","); }).join("\n");
+      downloadText(csv, "tech-ashkira-stock-history.csv", "text/csv");
+    });
+    function renderWatchlist() {
+      setHTML("stocks-watchlist", watchlist.length
+        ? '<table class="ta-table"><thead><tr><th>Symbol / company</th><th>My note</th><th></th></tr></thead><tbody>' +
+          watchlist.map(function (w, i) {
+            return "<tr><td><b>" + C.esc(w.symbol) + "</b></td><td>" + C.esc(w.note) +
+              '</td><td><button type="button" class="icon-btn" data-del-watch="' + i + '" aria-label="Remove ' + C.esc(w.symbol) + '">✕</button></td></tr>';
+          }).join("") + "</tbody></table>"
+        : '<p class="session-note">Watchlist is empty — add a stock you are studying.</p>');
+      $$("#stocks-watchlist [data-del-watch]").forEach(function (b) {
+        b.addEventListener("click", function () { watchlist.splice(+b.dataset.delWatch, 1); renderWatchlist(); });
+      });
+    }
+    on("stocks-watch-add", "click", function () {
+      var symbol = v("stocks-symbol").trim();
+      if (!symbol) { status("stocks", "err", "Enter a symbol or company name."); return; }
+      watchlist.push({ symbol: symbol.toUpperCase(), note: v("stocks-note").trim() });
+      document.getElementById("stocks-symbol").value = "";
+      document.getElementById("stocks-note").value = "";
+      renderWatchlist(); clearStatus("stocks");
+    });
+    function renderIpos() {
+      setHTML("ipo-table", ipos.length
+        ? '<table class="ta-table"><thead><tr><th>IPO</th><th>Open</th><th>Close</th><th>Price band</th><th>Status</th><th></th></tr></thead><tbody>' +
+          ipos.map(function (p, i) {
+            return "<tr><td><b>" + C.esc(p.name) + "</b></td><td>" + C.esc(p.open || "—") + "</td><td>" +
+              C.esc(p.close || "—") + "</td><td>" + C.esc(p.band || "—") + "</td><td>" + C.esc(p.status) +
+              '</td><td><button type="button" class="icon-btn" data-del-ipo="' + i + '" aria-label="Delete IPO">✕</button></td></tr>';
+          }).join("") + "</tbody></table>"
+        : '<p class="session-note">No IPOs tracked yet.</p>');
+      $$("#ipo-table [data-del-ipo]").forEach(function (b) {
+        b.addEventListener("click", function () { ipos.splice(+b.dataset.delIpo, 1); renderIpos(); });
+      });
+    }
+    on("ipo-add", "click", function () {
+      var name = v("ipo-name").trim();
+      if (!name) { status("stocks", "err", "Enter the IPO name."); return; }
+      ipos.push({ name: name, open: v("ipo-open"), close: v("ipo-close"), band: v("ipo-band").trim(), status: v("ipo-status") });
+      document.getElementById("ipo-name").value = "";
+      renderIpos();
+      status("stocks", "ok", "✅ IPO added. Verify dates and price band on NSE/BSE before applying.");
+    });
+    function renderDiary() {
+      setHTML("stocks-diary-list", diary.length
+        ? diary.slice().reverse().map(function (d) {
+            return '<div class="out"><b>' + C.esc(d.date) + "</b><br>" + C.esc(d.note) + "</div>";
+          }).join("")
+        : '<p class="session-note">No diary entries yet — write today\'s one-line market summary.</p>');
+    }
+    on("stocks-diary-add", "click", function () {
+      var note = v("stocks-diary-in").trim();
+      if (!note) { status("stocks", "err", "Write today's market note first."); return; }
+      diary.push({ date: document.getElementById("stocks-date").value, note: note });
+      document.getElementById("stocks-diary-in").value = "";
+      renderDiary(); clearStatus("stocks");
+    });
+    on("stocks-diary-download", "click", function () {
+      if (!diary.length) { status("stocks", "err", "Add a diary entry first."); return; }
+      downloadText(diary.map(function (d) { return d.date + "\n" + d.note; }).join("\n\n"),
+        "tech-ashkira-market-diary.txt");
+    });
+    renderHistory(); renderWatchlist(); renderIpos(); renderDiary();
+  });
+
+/* ---------- Build catalog + panels, search & filter ---------- */
+var grid = document.getElementById("tool-grid");
+grid.innerHTML = TOOLS.map(function (t, i) {
+  return '<button type="button" class="tool-card" role="tab" data-tool="' + t[0] + '" data-cats="' + t[4] +
+    '" data-search="' + C.esc((t[2] + " " + t[3] + " " + t[5]).toLowerCase()) + '" aria-selected="false">' +
+    '<span class="ic ' + ICON_CLASS[i % ICON_CLASS.length] + '">' + t[1] + "</span><b>" + C.esc(t[2]) +
+    "</b><small>" + C.esc(t[3]) + '</small><span class="cat">' + C.esc(t[5]) + "</span></button>";
+}).join("");
+
+var extra = document.getElementById("extra-panels");
+extra.innerHTML = Object.keys(PANELS).map(function (id) {
+  var p = PANELS[id];
+  return '<div class="panel" id="panel-' + id + '" role="tabpanel"><h3>' + p.title + '</h3><p class="sub">' +
+    p.sub + "</p>" + p.html + '<div class="status" id="st-' + id + '" role="status" aria-live="polite"></div></div>';
+}).join("");
+Object.keys(PANELS).forEach(function (id) { try { if (PANELS[id].bind) PANELS[id].bind(); } catch (e) { /* one tool must never break the catalog */ } });
+
+function selectTool(name, scroll) {
+  $$(".tool-card").forEach(function (c) {
+    c.setAttribute("aria-selected", c.dataset.tool === name ? "true" : "false");
+  });
+  $$(".panel").forEach(function (p) { p.classList.toggle("active", p.id === "panel-" + name); });
+  var tool = TOOLS.filter(function (t) { return t[0] === name; })[0];
+  if (tool) document.title = tool[2] + " Online Free — Tech Ashkira Tools";
+  if (scroll) {
+    var ws = document.getElementById("workspace");
+    if (ws) ws.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+$$(".tool-card").forEach(function (c) {
+  c.addEventListener("click", function () { selectTool(c.dataset.tool, true); });
+});
+$$("[data-goto]").forEach(function (a) {
+  a.addEventListener("click", function () { selectTool(a.dataset.goto, false); });
+});
+selectTool("merge", false);
+
+var activeFilter = "all";
+function applyFilter() {
+  var q = (document.getElementById("tool-search").value || "").toLowerCase().trim();
+  var visible = 0;
+  $$(".tool-card").forEach(function (c) {
+    var matchCat = activeFilter === "all" || (" " + c.dataset.cats + " ").indexOf(" " + activeFilter + " ") !== -1;
+    var matchSearch = !q || c.dataset.search.indexOf(q) !== -1;
+    var show = matchCat && matchSearch;
+    c.hidden = !show;
+    if (show) visible++;
+  });
+  document.getElementById("tool-count").textContent = visible === TOOLS.length
+    ? TOOLS.length + " tools — 51 approved tools + PDF Info bonus. Tap any tool to open it below."
+    : "Showing " + visible + " of " + TOOLS.length + " tools.";
+  document.getElementById("tool-empty").hidden = visible !== 0;
+}
+on("tool-search", "input", applyFilter);
+$$(".chip").forEach(function (chip) {
+  chip.addEventListener("click", function () {
+    activeFilter = chip.dataset.filter;
+    $$(".chip").forEach(function (c) { c.setAttribute("aria-pressed", c === chip ? "true" : "false"); });
+    applyFilter();
+  });
+});
+applyFilter();
+})();
+
 </script>
 </body>
 </html>
