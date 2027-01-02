@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <meta name="description" content="Tech Ashkira Tools — 51 free, private tools in your browser: Merge PDF, Split PDF, JPG to PDF, PDF to JPG, QR generator, password generator, JSON formatter, CGPA, EMI, SIP, GST calculators, resume builder, Java interview questions and Tech Ashkira Stocks. No uploads, no sign-up.">
 <meta name="keywords" content="merge PDF online, split PDF, JPG to PDF, PDF to JPG, QR code generator, password generator, JSON formatter, CGPA calculator, EMI calculator, SIP calculator, GST calculator, resume builder, Java interview questions, Nifty Sensex Bank Nifty, IPO tracker, Tech Ashkira Tools">
 <meta name="author" content="Rukash D G — Tech Ashkira">
@@ -17,7 +17,7 @@
 <title>Tech Ashkira Tools — 51 Free Online Tools: PDF, QR, Calculators, Java & Stocks</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Newsreader:opsz,wght@6..72,600;6..72,700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
@@ -245,6 +245,105 @@ table.ta-table th{background:var(--surface2)}
 .resume-preview h4{margin:16px 0 4px;color:#6d28d9;text-transform:uppercase;font-size:.8rem;letter-spacing:.07em}
 .resume-preview p{margin:4px 0;white-space:pre-wrap}
 .session-note{color:var(--muted);font-size:.88rem;margin-top:12px}
+
+/* ===== Premium light, human-readable theme (distinct from portfolio) ===== */
+:root{
+  --bg:#fbf6ec; --surface:#fffdf7; --surface2:#f4ecdb; --ink:#1d2521; --muted:#4f5b55;
+  --line:#e2d5bd; --violet:#0b5e57; --violet2:#0f766e; --teal:#0f766e; --coral:#c2410c;
+  --amber:#b45309; --blue:#1d4ed8; --green:#15803d; --navy:#17352f;
+  --shadow:0 20px 50px rgba(84,60,20,.14); --radius:20px;
+}
+body{font-family:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.65;background:var(--bg);color:var(--ink)}
+h1,h2,.sec-head h2,.hero h1,.tip-top h3,.tool-page-head h1{font-family:"Newsreader",Georgia,serif;font-weight:700;letter-spacing:-.01em}
+a{color:#0b5e57}
+header.nav{background:rgba(255,253,247,.92);border-bottom:1px solid var(--line)}
+.logo-mark{background:linear-gradient(135deg,#0b5e57,#c2410c);border-radius:14px}
+.btn{border-radius:999px;padding:13px 22px}
+.btn-primary{background:#0b5e57;color:#fff;box-shadow:0 10px 24px rgba(11,94,87,.28)}
+.btn-primary:hover{background:#084a45}
+.btn-ghost{background:var(--surface);border-color:#cbbd9d;color:var(--ink)}
+.hero{background:radial-gradient(820px 420px at 92% -10%,rgba(245,158,11,.28),transparent 60%),radial-gradient(700px 460px at -5% 110%,rgba(15,118,110,.20),transparent 60%),linear-gradient(150deg,#fff8ea,#f7ecd4 58%,#eef3e4);color:var(--ink);border-bottom:1px solid var(--line)}
+.pill{background:#fffdf7;border:1px solid #d9c9a3;color:#7c3f10}
+.hero h1{font-size:clamp(2.3rem,6vw,3.7rem)}
+.hero h1 .grad{background:linear-gradient(90deg,#b45309,#c2410c,#0f766e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{color:#3f4c46;font-size:1.13rem}
+.hero-cta .btn-ghost{background:rgba(255,253,247,.75);color:var(--ink);border-color:#cbbd9d}
+.trust{color:#44534c}.trust span::before{color:#0f766e}
+.hero-card{background:rgba(255,253,247,.88);border:1px solid #e2d5bd;box-shadow:var(--shadow)}
+.hero-card h2{color:#7c5a1e}
+.mini-tool{background:#fffdf7;border:1px solid #eadfc8;color:var(--ink)}
+.mini-tool:hover{background:#fff6e3;border-color:#d9c9a3}
+.mini-tool small{color:var(--muted)}
+.kicker{color:#c2410c}
+.sec-head p{color:var(--muted);font-size:1.05rem}
+.tool-search input[type="search"]{background:var(--surface);border-color:#cbbd9d;border-radius:999px;padding:15px 22px;box-shadow:0 8px 24px rgba(84,60,20,.08)}
+/* Attractive category tiles (replace plain filter buttons) */
+.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:6px 0 20px}
+@media(max-width:760px){.cat-grid{grid-template-columns:repeat(2,1fr);gap:10px}}
+.cat-card{position:relative;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:22px;padding:18px;color:var(--ink);min-height:132px;display:flex;flex-direction:column;gap:4px;transition:transform .15s,border-color .15s,box-shadow .15s,background .15s}
+.cat-card:hover{transform:translateY(-3px);border-color:#c9b384;box-shadow:0 16px 34px rgba(84,60,20,.14)}
+.cat-card .cat-ic{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font-size:1.45rem;margin-bottom:6px}
+.cat-card[data-filter="all"] .cat-ic{background:#fef3c7}
+.cat-card[data-filter="pdf"] .cat-ic{background:#ffe4e6}
+.cat-card[data-filter="college"] .cat-ic{background:#dbeafe}
+.cat-card[data-filter="it"] .cat-ic{background:#ede9fe}
+.cat-card[data-filter="common"] .cat-ic{background:#dcfce7}
+.cat-card[data-filter="stocks"] .cat-ic{background:#ccfbf1}
+.cat-card b{font-size:1.08rem;line-height:1.25}
+.cat-card small{color:var(--muted);line-height:1.45;font-size:.92rem}
+.cat-card .cat-count{position:absolute;top:14px;right:14px;background:var(--surface2);border:1px solid var(--line);color:#6b5320;font-weight:700;font-size:.8rem;padding:3px 10px;border-radius:999px}
+.cat-card[aria-pressed="true"]{background:#17352f;border-color:#17352f;color:#fffdf7;box-shadow:0 18px 38px rgba(23,53,47,.30)}
+.cat-card[aria-pressed="true"] small{color:#cfe0d8}
+.cat-card[aria-pressed="true"] .cat-count{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.25);color:#fff}
+@media(max-width:760px){.cat-card{padding:14px;min-height:124px}.cat-card b{font-size:1rem}.cat-card small{font-size:.86rem}}
+/* Tool cards as links to their own page */
+a.tool-card{text-decoration:none;display:block;background:var(--surface);border:1.5px solid var(--line)}
+a.tool-card:hover{border-color:#0f766e;box-shadow:0 16px 34px rgba(84,60,20,.13)}
+.tool-card b{font-size:1.03rem}
+.tool-card small{font-size:.93rem;color:var(--muted)}
+.tool-card .cat{color:#0b5e57;background:#e6f2ec}
+.tool-card .open{display:block;margin-top:10px;font-weight:700;color:#c2410c;font-size:.92rem}
+.ic-v{background:#ede9fe}.ic-t{background:#ccfbf1}.ic-c{background:#ffe4e6}.ic-a{background:#fef3c7}.ic-b{background:#dbeafe}
+.workspace{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+.drop{background:#fff8ea;border-color:#c9b384}
+.drop.drag{background:#fef3c7;border-color:#b45309}
+.privacy-note{background:#eef7ee;border-color:#b7d8b7;color:#1e4620}
+.tip-top{background:linear-gradient(120deg,#0b5e57,#175e4c)}
+pre{background:#17352f;color:#e8f2ec}
+details{background:var(--surface)}
+.info-card{background:var(--surface)}
+footer{background:#17352f;color:#cfe0d8}
+footer small{color:#9db8ad}
+/* Dedicated tool page view */
+body:not(.tool-page) #workspace,body:not(.tool-page) #tool-page-head,body:not(.tool-page) #related-tools{display:none}
+body.tool-page .hero,body.tool-page #tips,body.tool-page #faq,body.tool-page #privacy,body.tool-page .hub-only{display:none}
+body.tool-page #tools{padding-top:30px}
+.tool-page-head{margin-bottom:20px}
+.back-link{display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;background:var(--surface);border:1.5px solid #cbbd9d;border-radius:999px;padding:10px 18px;min-height:48px;color:var(--ink)}
+.back-link:hover{border-color:#0f766e}
+.tool-page-head .crumb{margin:22px 0 6px;font-weight:700;color:#c2410c;text-transform:uppercase;letter-spacing:.08em;font-size:.82rem}
+.tool-page-head h1{font-size:clamp(2rem,5.5vw,3.1rem);line-height:1.1;margin:0 0 10px}
+.tool-page-head .desc{color:var(--muted);font-size:1.12rem;max-width:42rem;margin:0 0 14px}
+.tool-page-head .trust{margin-top:0;color:#44534c}
+body.tool-page .panel>h3{display:none}
+body.tool-page .panel .sub{font-size:1.05rem;color:var(--muted)}
+#related-tools{margin:34px 0 10px}
+#related-tools h2{font-size:1.6rem;margin:0 0 14px}
+.related-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.related-grid a{background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:16px;text-decoration:none;color:var(--ink);min-height:96px}
+.related-grid a:hover{border-color:#0f766e}
+.related-grid b{display:block;margin-bottom:3px}
+.related-grid small{color:var(--muted);line-height:1.45}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#fbf6ec;--surface:#fffdf7;--surface2:#f4ecdb;--ink:#1d2521;--muted:#4f5b55;--line:#e2d5bd;--shadow:0 20px 50px rgba(84,60,20,.14)}
+  a{color:#0b5e57}
+  .ic-v{background:#ede9fe}.ic-t{background:#ccfbf1}.ic-c{background:#ffe4e6}.ic-a{background:#fef3c7}.ic-b{background:#dbeafe}
+  .drop.drag{background:#fef3c7}
+  .status.ok{background:#dcfce7;color:#166534}.status.err{background:#ffe4e6;color:#9f1239}.status.info{background:#dbeafe;color:#1e40af}
+  .privacy-note{background:#eef7ee;border-color:#b7d8b7;color:#1e4620}
+  .disclaimer{background:#fff7ed;border-color:#fed7aa;color:#7c2d12}
+  .tool-card .cat{color:#0b5e57}
+}
 </style>
 </head>
 <body>
@@ -257,7 +356,7 @@ table.ta-table th{background:var(--surface2)}
     </a>
     <nav class="nav-links" aria-label="Main">
       <a href="#tools">Tools</a>
-      <a href="#tools" data-goto="stocks">Stocks</a>
+      <a href="#/stocks" data-goto="stocks">Stocks</a>
       <a href="#tips">Java Tips</a>
       <a href="#faq">FAQ</a>
       <a href="#privacy">Privacy</a>
@@ -277,16 +376,16 @@ table.ta-table th{background:var(--surface2)}
         <a class="btn btn-ghost" href="#tips">Today's Java tip</a>
       </div>
       <div class="trust">
-        <span>51 tools + bonus</span><span>No file uploads</span><span>No sign-up</span><span>Mobile &amp; laptop</span>
+        <span>51 tools + bonus</span><span>Each tool has its own page</span><span>No file uploads</span><span>No sign-up</span><span>Mobile &amp; laptop</span>
       </div>
     </div>
     <div class="hero-card" aria-label="Popular tools">
       <h2>Popular tools</h2>
-      <a class="mini-tool" href="#tools" data-goto="merge"><span class="ic" style="background:#8b5cf6">🧩</span><span><b>Merge PDF</b><small>Combine many PDFs into one</small></span><span class="go">→</span></a>
-      <a class="mini-tool" href="#tools" data-goto="split"><span class="ic" style="background:#0d9488">✂️</span><span><b>Split PDF</b><small>Pick pages like 1–3, 5</small></span><span class="go">→</span></a>
-      <a class="mini-tool" href="#tools" data-goto="imgpdf"><span class="ic" style="background:#f43f5e">🖼️</span><span><b>Image to PDF</b><small>JPG / PNG photos → PDF</small></span><span class="go">→</span></a>
-      <a class="mini-tool" href="#tools" data-goto="compress"><span class="ic" style="background:#f59e0b">🗜️</span><span><b>Compress Image</b><small>Smaller photos, same look</small></span><span class="go">→</span></a>
-      <a class="mini-tool" href="#tools" data-goto="stocks"><span class="ic" style="background:#0d9488">📊</span><span><b>Tech Ashkira Stocks</b><small>Nifty, Sensex, IPO &amp; watchlist</small></span><span class="go">→</span></a>
+      <a class="mini-tool" href="#/merge-pdf" data-goto="merge"><span class="ic" style="background:#8b5cf6">🧩</span><span><b>Merge PDF</b><small>Combine many PDFs into one</small></span><span class="go">→</span></a>
+      <a class="mini-tool" href="#/split-pdf" data-goto="split"><span class="ic" style="background:#0d9488">✂️</span><span><b>Split PDF</b><small>Pick pages like 1–3, 5</small></span><span class="go">→</span></a>
+      <a class="mini-tool" href="#/jpg-to-pdf" data-goto="imgpdf"><span class="ic" style="background:#f43f5e">🖼️</span><span><b>Image to PDF</b><small>JPG / PNG photos → PDF</small></span><span class="go">→</span></a>
+      <a class="mini-tool" href="#/compress-image" data-goto="compress"><span class="ic" style="background:#f59e0b">🗜️</span><span><b>Compress Image</b><small>Smaller photos, same look</small></span><span class="go">→</span></a>
+      <a class="mini-tool" href="#/stocks" data-goto="stocks"><span class="ic" style="background:#0d9488">📊</span><span><b>Tech Ashkira Stocks</b><small>Nifty, Sensex, IPO &amp; watchlist</small></span><span class="go">→</span></a>
     </div>
   </div>
 </div>
@@ -295,27 +394,34 @@ table.ta-table th{background:var(--surface2)}
 
   <!-- TOOLS -->
   <section id="tools" aria-labelledby="tools-h">
-    <div class="sec-head">
+    <div class="sec-head hub-only">
       <span class="kicker">Free tools</span>
       <h2 id="tools-h">All 51 tools. Search, tap, done.</h2>
-      <p>For college students, IT people and common people — PDF tools, developer tools, calculators, productivity and stocks. Everything runs in your browser; your files are never sent to any server.</p>
+      <p>For college students, IT people and common people — PDF tools, developer tools, calculators, productivity and stocks. Tap any tool and it opens on its own page, easy to bookmark and share. Everything runs in your browser; your files are never sent to any server.</p>
     </div>
 
-    <div class="tool-search">
+    <div class="tool-search hub-only">
       <input type="search" id="tool-search" placeholder="🔍 Search 51 tools… try “merge”, “cgpa”, “qr”, “emi”, “stocks”" aria-label="Search tools">
     </div>
-    <div class="chips" role="group" aria-label="Filter tools by category">
-      <button type="button" class="chip" data-filter="all" aria-pressed="true">All tools</button>
-      <button type="button" class="chip" data-filter="pdf" aria-pressed="false">📄 PDF &amp; Image</button>
-      <button type="button" class="chip" data-filter="college" aria-pressed="false">🎓 College</button>
-      <button type="button" class="chip" data-filter="it" aria-pressed="false">💻 IT</button>
-      <button type="button" class="chip" data-filter="common" aria-pressed="false">🙂 Common</button>
-      <button type="button" class="chip" data-filter="stocks" aria-pressed="false">📊 Stocks</button>
+    <div class="cat-grid hub-only" role="group" aria-label="Browse tools by category">
+      <button type="button" class="chip cat-card" data-filter="all" aria-pressed="true"><span class="cat-count" data-count="all"></span><span class="cat-ic" aria-hidden="true">🧰</span><b>All tools</b><small>Every free tool in one place</small></button>
+      <button type="button" class="chip cat-card" data-filter="pdf" aria-pressed="false"><span class="cat-count" data-count="pdf"></span><span class="cat-ic" aria-hidden="true">📄</span><b>PDF &amp; Image</b><small>Merge, split, convert &amp; compress</small></button>
+      <button type="button" class="chip cat-card" data-filter="college" aria-pressed="false"><span class="cat-count" data-count="college"></span><span class="cat-ic" aria-hidden="true">🎓</span><b>College</b><small>CGPA, attendance, resume &amp; study</small></button>
+      <button type="button" class="chip cat-card" data-filter="it" aria-pressed="false"><span class="cat-count" data-count="it"></span><span class="cat-ic" aria-hidden="true">💻</span><b>IT &amp; Developers</b><small>JSON, regex, JWT, Java prep &amp; more</small></button>
+      <button type="button" class="chip cat-card" data-filter="common" aria-pressed="false"><span class="cat-count" data-count="common"></span><span class="cat-ic" aria-hidden="true">🙂</span><b>Everyday</b><small>QR, EMI, GST, age &amp; daily helpers</small></button>
+      <button type="button" class="chip cat-card" data-filter="stocks" aria-pressed="false"><span class="cat-count" data-count="stocks"></span><span class="cat-ic" aria-hidden="true">📊</span><b>Stocks &amp; IPO</b><small>Index history, watchlist &amp; diary</small></button>
     </div>
-    <p class="tool-count" id="tool-count"></p>
-    <div class="tool-grid" id="tool-grid" role="tablist" aria-label="Choose a tool"></div>
-    <p class="tool-count" id="tool-empty" hidden>No tool matches that search — try “pdf”, “calculator” or clear the filter.</p>
+    <p class="tool-count hub-only" id="tool-count"></p>
+    <div class="tool-grid hub-only" id="tool-grid" aria-label="Choose a tool"></div>
+    <p class="tool-count hub-only" id="tool-empty" hidden>No tool matches that search — try “pdf”, “calculator” or clear the filter.</p>
 
+    <div class="tool-page-head" id="tool-page-head">
+      <a class="back-link" href="#tools">← All tools</a>
+      <p class="crumb" id="tool-crumb"></p>
+      <h1 id="tool-h1" tabindex="-1"></h1>
+      <p class="desc" id="tool-desc"></p>
+      <div class="trust"><span>Free</span><span>No sign-up</span><span>Runs in your browser</span></div>
+    </div>
     <div class="workspace" id="workspace">
 
       <!-- MERGE -->
@@ -439,6 +545,7 @@ table.ta-table th{background:var(--surface2)}
       <div id="extra-panels"></div>
     </div>
 
+    <div id="related-tools" aria-label="Related tools"></div>
     <div class="privacy-note">
       <span aria-hidden="true" style="font-size:1.5rem">🛡️</span>
       <div><b>Your files never leave this device.</b>
@@ -2890,13 +2997,28 @@ defPanel("stocks", "📊 Tech Ashkira Stocks",
   });
 
 /* ---------- Build catalog + panels, search & filter ---------- */
+function toolSlug(t) {
+  if (t[0] === "stocks") return "stocks";
+  return t[2].toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+}
+var SLUG_TO_ID = {}, ID_TO_SLUG = {};
+TOOLS.forEach(function (t) { var s = toolSlug(t); SLUG_TO_ID[s] = t[0]; ID_TO_SLUG[t[0]] = s; });
 var grid = document.getElementById("tool-grid");
 grid.innerHTML = TOOLS.map(function (t, i) {
-  return '<button type="button" class="tool-card" role="tab" data-tool="' + t[0] + '" data-cats="' + t[4] +
-    '" data-search="' + C.esc((t[2] + " " + t[3] + " " + t[5]).toLowerCase()) + '" aria-selected="false">' +
+  return '<a class="tool-card" href="#/' + ID_TO_SLUG[t[0]] + '" data-tool="' + t[0] + '" data-cats="' + t[4] +
+    '" data-search="' + C.esc((t[2] + " " + t[3] + " " + t[5]).toLowerCase()) + '" aria-label="Open ' + C.esc(t[2]) + '">' +
     '<span class="ic ' + ICON_CLASS[i % ICON_CLASS.length] + '">' + t[1] + "</span><b>" + C.esc(t[2]) +
-    "</b><small>" + C.esc(t[3]) + '</small><span class="cat">' + C.esc(t[5]) + "</span></button>";
+    "</b><small>" + C.esc(t[3]) + '</small><span class="cat">' + C.esc(t[5]) +
+    '</span><span class="open">Open tool \u2192</span></a>';
 }).join("");
+/* Category tile counts */
+$$("[data-count]").forEach(function (el) {
+  var f = el.dataset.count;
+  var n = f === "all" ? TOOLS.length : TOOLS.filter(function (t) {
+    return (" " + t[4] + " ").indexOf(" " + f + " ") !== -1;
+  }).length;
+  el.textContent = n + (n === 1 ? " tool" : " tools");
+});
 
 var extra = document.getElementById("extra-panels");
 extra.innerHTML = Object.keys(PANELS).map(function (id) {
@@ -2906,25 +3028,51 @@ extra.innerHTML = Object.keys(PANELS).map(function (id) {
 }).join("");
 Object.keys(PANELS).forEach(function (id) { try { if (PANELS[id].bind) PANELS[id].bind(); } catch (e) { /* one tool must never break the catalog */ } });
 
-function selectTool(name, scroll) {
-  $$(".tool-card").forEach(function (c) {
-    c.setAttribute("aria-selected", c.dataset.tool === name ? "true" : "false");
-  });
+var HUB_TITLE = document.title;
+var metaDesc = document.querySelector('meta[name="description"]');
+var HUB_DESC = metaDesc ? metaDesc.getAttribute("content") : "";
+function selectTool(name) {
   $$(".panel").forEach(function (p) { p.classList.toggle("active", p.id === "panel-" + name); });
+}
+function openToolPage(name, focus) {
   var tool = TOOLS.filter(function (t) { return t[0] === name; })[0];
-  if (tool) document.title = tool[2] + " Online Free — Tech Ashkira Tools";
-  if (scroll) {
-    var ws = document.getElementById("workspace");
-    if (ws) ws.scrollIntoView({ behavior: "smooth", block: "start" });
+  if (!tool) { showHub(); return; }
+  selectTool(name);
+  document.body.classList.add("tool-page");
+  document.getElementById("tool-crumb").textContent = tool[5] + " \u00b7 Tech Ashkira Tools";
+  document.getElementById("tool-h1").textContent = tool[2] + " Online Free";
+  document.getElementById("tool-desc").textContent = tool[3] +
+    " Free, private and no sign-up \u2014 everything happens in your browser.";
+  document.title = tool[2] + " Online Free \u2014 Tech Ashkira Tools";
+  if (metaDesc) metaDesc.setAttribute("content", tool[2] + " online free on Tech Ashkira Tools. " + tool[3] + " Private, no uploads, no sign-up.");
+  var related = TOOLS.filter(function (t) { return t[0] !== name && t[5] === tool[5]; }).slice(0, 6);
+  document.getElementById("related-tools").innerHTML = related.length
+    ? "<h2>More " + C.esc(tool[5]) + " tools</h2><div class=\"related-grid\">" + related.map(function (t) {
+        return '<a href="#/' + ID_TO_SLUG[t[0]] + '"><b>' + t[1] + " " + C.esc(t[2]) + "</b><small>" + C.esc(t[3]) + "</small></a>";
+      }).join("") + "</div>"
+    : "";
+  window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  setTimeout(function () { window.scrollTo({ top: 0, left: 0, behavior: "instant" }); }, 0);
+  if (focus) document.getElementById("tool-h1").focus({ preventScroll: true });
+}
+function showHub() {
+  document.body.classList.remove("tool-page");
+  document.title = HUB_TITLE;
+  if (metaDesc && HUB_DESC) metaDesc.setAttribute("content", HUB_DESC);
+}
+function route(focus) {
+  var h = window.location.hash || "";
+  var m = h.match(/^#\/([a-z0-9-]+)$/);
+  if (m && SLUG_TO_ID[m[1]]) { openToolPage(SLUG_TO_ID[m[1]], focus); return; }
+  var cat = h.match(/^#\/category\/(all|pdf|college|it|common|stocks)$/);
+  showHub();
+  if (cat) setFilter(cat[1]);
+  if (h && h.indexOf("#/") !== 0) {
+    var el = document.querySelector(h);
+    if (el) setTimeout(function () { el.scrollIntoView(); }, 0);
   }
 }
-$$(".tool-card").forEach(function (c) {
-  c.addEventListener("click", function () { selectTool(c.dataset.tool, true); });
-});
-$$("[data-goto]").forEach(function (a) {
-  a.addEventListener("click", function () { selectTool(a.dataset.goto, false); });
-});
-selectTool("merge", false);
+window.addEventListener("hashchange", function () { route(true); });
 
 var activeFilter = "all";
 function applyFilter() {
@@ -2938,19 +3086,30 @@ function applyFilter() {
     if (show) visible++;
   });
   document.getElementById("tool-count").textContent = visible === TOOLS.length
-    ? TOOLS.length + " tools — 51 approved tools + PDF Info bonus. Tap any tool to open it below."
+    ? TOOLS.length + " tools — 51 approved tools + PDF Info bonus. Tap any tool to open its own page."
     : "Showing " + visible + " of " + TOOLS.length + " tools.";
   document.getElementById("tool-empty").hidden = visible !== 0;
 }
-on("tool-search", "input", applyFilter);
+function setFilter(f) {
+  activeFilter = f;
+  $$(".chip").forEach(function (c) { c.setAttribute("aria-pressed", c.dataset.filter === f ? "true" : "false"); });
+  applyFilter();
+}
+on("tool-search", "input", function () {
+  if (this.value.trim() && activeFilter !== "all") {
+    activeFilter = "all";
+    $$(".chip").forEach(function (c) { c.setAttribute("aria-pressed", c.dataset.filter === "all" ? "true" : "false"); });
+  }
+  applyFilter();
+});
 $$(".chip").forEach(function (chip) {
   chip.addEventListener("click", function () {
-    activeFilter = chip.dataset.filter;
-    $$(".chip").forEach(function (c) { c.setAttribute("aria-pressed", c === chip ? "true" : "false"); });
-    applyFilter();
+    setFilter(chip.dataset.filter);
+    try { history.pushState(null, "", "#/category/" + chip.dataset.filter); } catch (e) {}
   });
 });
 applyFilter();
+route(false);
 })();
 
 </script>
